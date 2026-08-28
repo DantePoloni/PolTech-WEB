@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lenis maneja el scroll con inercia — el scroll-behavior nativo del
+   navegador tiene que quedar desactivado para no pelearse con eso. */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: #08080a;
+}
+
+/* Ocultar la barra de scroll visualmente — el scroll sigue funcionando igual,
+   solo no se dibuja la barrita. */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Edge / IE viejo */
+}
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Grilla técnica de fondo, fija y sutil — el detalle "tecnológico"
+   sin recargar la página con degradados. */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+@layer components {
+  .section-line {
+    @apply border-t border-line;
+  }
+  .hero-title {
+    @apply font-display font-bold text-[46px] md:text-[84px] leading-[0.98] tracking-tight;
+  }
+  .section-title {
+    @apply font-display font-bold text-[34px] md:text-[52px] tracking-tight;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-copper text-[#231204] font-semibold text-sm px-5 py-3 rounded-lg transition-opacity duration-150 hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-line text-ink font-semibold text-sm px-5 py-3 rounded-lg transition-colors duration-150 hover:border-bluedim;
+  }
+  .field-input {
+    @apply bg-bg border border-line rounded-md px-3.5 py-3 text-ink text-[14.5px] outline-none transition-colors duration-200 focus:border-blue w-full;
+    color-scheme: dark;
+  }
+  .field-label {
+    @apply font-mono text-[11px] tracking-[0.08em] uppercase text-muted;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
