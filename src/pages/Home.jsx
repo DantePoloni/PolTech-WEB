@@ -3,8 +3,8 @@ import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
 import Promos from '../components/Promos.jsx'
 import Zonas, { barrios } from '../components/Zonas.jsx'
-import Proceso from '../components/Proceso.jsx'
-import Contact from '../components/Contact.jsx'
+import RedesSociales from '../components/RedesSociales.jsx'
+import CookieBanner from '../components/CookieBanner.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
 
@@ -31,7 +31,10 @@ const localBusinessSchema = {
     opens: '09:00',
     closes: '19:00',
   },
-  sameAs: ['https://www.instagram.com/poltech.arg/'],
+  sameAs: [
+    'https://www.instagram.com/poltech.arg/',
+    'https://www.tiktok.com/@poltech.arg'
+  ],
 }
 
 export default function Home() {
@@ -52,10 +55,10 @@ export default function Home() {
         <div className="max-w-[1120px] mx-auto px-7"><div className="section-line" /></div>
         <Zonas />
         <div className="max-w-[1120px] mx-auto px-7"><div className="section-line" /></div>
-        <Proceso />
-        <Contact />
+        <RedesSociales />
       </main>
       <Footer />
+      <CookieBanner />
     </>
   )
 }

@@ -9,6 +9,7 @@ import Reservar from './pages/Reservar.jsx'
 import Gracias from './pages/Gracias.jsx'
 import ComparadorPrecios from './pages/Comparadorprecios.jsx'
 import ArmadoPC from './pages/ArmadoPC.jsx'
+import MisArmados from './pages/MisArmados.jsx' 
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackPageview } from '../lib/analytics.js';
@@ -33,12 +34,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
       <SmoothScroll>
-        <BrowserRouter>
+        <BrowserRouter
+  future={{
+    v7_startTransition: true,
+    v7_relativeSplatPath: true,
+  }}
+>
           <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/reservar" element={<Reservar />} />
             <Route path="/gracias" element={<Gracias />} />
+            <Route path="/mis-armados" element={<MisArmados />} />
             {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
             {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
           </Routes>
