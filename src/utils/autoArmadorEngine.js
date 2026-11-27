@@ -1,76 +1,99 @@
 // src/utils/autoArmadorEngine.js
 
-export function extraerEspecificaciones(nombre = '') {
+function extraerEspecificaciones(nombre = '') {
   const norm = (nombre || '').toUpperCase()
-
   let socket = null
-  if (norm.includes('AM4') || /RYZEN\s+[3579]\s+([1-5]\d{3})/.test(norm) || norm.includes('ATHLON 3000G')) socket = 'AM4'
-  else if (norm.includes('AM5') || /RYZEN\s+[3579]\s+([7-9]\d{3})/.test(norm)) socket = 'AM5'
-  else if (norm.includes('1700') || norm.includes('LGA1700') || /I[3579]-1[234]\d{3}/.test(norm)) socket = 'LGA1700'
-  else if (norm.includes('1200') || /I[3579]-10\d{3}/.test(norm)) socket = 'LGA1200'
 
-  // Fallback por chipset de motherboard: muchos catálogos no ponen "AM4"/"AM5" en el nombre,
-  // solo el chipset (ej: "A520M-K", "B650M DS3H"). Sin esto, el socket queda null y el chequeo
-  // de compatibilidad se salta por completo (null !== null nunca dispara "incompatible").
+  // 🚨 FIX 1: Búsqueda directa de la palabra del socket (muchas tiendas lo ponen explícito)
+  if (norm.includes('AM5') || norm.includes('SOCKET AM5')) socket = 'AM5'
+  else if (norm.includes('AM4') || norm.includes('SOCKET AM4')) socket = 'AM4'
+  else if (norm.includes('LGA1851')) socket = 'LGA1851'
+  else if (norm.includes('LGA1700')) socket = 'LGA1700'
+  else if (norm.includes('LGA1200')) socket = 'LGA1200'
+  else if (norm.includes('LGA1151')) socket = 'LGA1151'
+  
+  // Si no lo encontró directo, usamos las reglas de procesadores
   if (!socket) {
-    if (
-      norm.includes('A320') || norm.includes('A420') || norm.includes('A520') ||
-      norm.includes('B350') || norm.includes('B450') || norm.includes('B550') ||
-      norm.includes('X370') || norm.includes('X470') || norm.includes('X570')
-    ) {
+    const ryzenMatch = norm.match(/RYZEN\s+[3579]\s+(\d{4})/)
+    if (ryzenMatch) {
+      const primerDigito = parseInt(ryzenMatch[1].charAt(0))
+      socket = primerDigito >= 7 ? 'AM5' : 'AM4'
+    } else if (norm.includes('ATHLON')) {
       socket = 'AM4'
-    } else if (
-      norm.includes('A620') || norm.includes('B650') || norm.includes('B840') ||
-      norm.includes('B850') || norm.includes('X670') || norm.includes('X870')
-    ) {
-      socket = 'AM5'
-    } else if (
-      norm.includes('H610') || norm.includes('H670') || norm.includes('B660') ||
-      norm.includes('B760') || norm.includes('Z690') || norm.includes('Z790') ||
-      norm.includes('H770') || norm.includes('W680')
-    ) {
-      socket = 'LGA1700'
-    } else if (
-      norm.includes('H410') || norm.includes('H470') || norm.includes('H510') ||
-      norm.includes('B460') || norm.includes('B560') || norm.includes('Z490') ||
-      norm.includes('Z590')
-    ) {
-      socket = 'LGA1200'
+    } else if (norm.includes('ULTRA')) {
+      socket = 'LGA1851'
+    } else {
+      const intelMatch = norm.match(/I[3579][\s-]*(\d{2})\d{3}/)
+      if (intelMatch) {
+        const generacion = parseInt(intelMatch[1])
+        if (generacion === 10 || generacion === 11) socket = 'LGA1200'
+        else if (generacion >= 12 && generacion <= 14) socket = 'LGA1700'
+      } else if (norm.includes('PENTIUM') || norm.includes('CELERON')) {
+        const pentiumMatch = norm.match(/G(\d{4})/)
+        if (pentiumMatch) {
+          const modelo = parseInt(pentiumMatch[1])
+          socket = modelo >= 7000 ? 'LGA1700' : 'LGA1200'
+        }
+      }
     }
   }
 
+  if (!socket) {
+    if (norm.includes('A320') || norm.includes('A420') || norm.includes('A520') || norm.includes('B350') || norm.includes('B450') || norm.includes('B550') || norm.includes('X370') || norm.includes('X470') || norm.includes('X570')) socket = 'AM4'
+    else if (norm.includes('A620') || norm.includes('B650') || norm.includes('B840') || norm.includes('B850') || norm.includes('X670') || norm.includes('X870')) socket = 'AM5'
+    else if (norm.includes('H610') || norm.includes('H670') || norm.includes('B660') || norm.includes('B760') || norm.includes('Z690') || norm.includes('Z790') || norm.includes('H770') || norm.includes('W680')) socket = 'LGA1700'
+    else if (norm.includes('H410') || norm.includes('H470') || norm.includes('H510') || norm.includes('B460') || norm.includes('B560') || norm.includes('Z490') || norm.includes('Z590')) socket = 'LGA1200'
+  }
+
+  // --- 2. FALLBACK POR CHIPSET (Para Motherboards) ---
+  if (!socket) {
+    if (norm.includes('A320') || norm.includes('A420') || norm.includes('A520') ||
+        norm.includes('B350') || norm.includes('B450') || norm.includes('B550') ||
+        norm.includes('X370') || norm.includes('X470') || norm.includes('X570')) socket = 'AM4'
+    else if (norm.includes('A620') || norm.includes('B650') || norm.includes('B840') ||
+             norm.includes('B850') || norm.includes('X670') || norm.includes('X870')) socket = 'AM5'
+    else if (norm.includes('H610') || norm.includes('H670') || norm.includes('B660') ||
+             norm.includes('B760') || norm.includes('Z690') || norm.includes('Z790') ||
+             norm.includes('H770') || norm.includes('W680')) socket = 'LGA1700'
+    else if (norm.includes('H410') || norm.includes('H470') || norm.includes('H510') ||
+             norm.includes('B460') || norm.includes('B560') || norm.includes('Z490') ||
+             norm.includes('Z590')) socket = 'LGA1200'
+  }
+
+  // --- 3. DETECCIÓN DE RAM, SLOTS Y FORMATO ---
   let ramType = null
   if (/\bDDR5\b/.test(norm) || /\bD5\b/.test(norm)) ramType = 'DDR5'
   else if (/\bDDR4\b/.test(norm) || /\bD4\b/.test(norm)) ramType = 'DDR4'
+  
   if (!ramType) {
     if (socket === 'AM5') ramType = 'DDR5'
     if (socket === 'AM4' || socket === 'LGA1200') ramType = 'DDR4'
   }
 
   let ramSlots = 4, m2Slots = 2, sataSlots = 4
-  if (norm.match(/(H610|A320|A520|A620|ITX|2X DDR|2 SLOTS|2DIMM)/)) {
-    ramSlots = 2
-    m2Slots = 1
+  if (norm.includes('H610') || norm.includes('A320') || norm.includes('A520') || norm.includes('A620') || norm.includes('ITX') || norm.includes('2X DDR') || norm.includes('2 SLOTS') || norm.includes('2DIMM')) { 
+    ramSlots = 2; m2Slots = 1 
   }
-
-  let esM2 = norm.match(/(M\.2|NVME|2280)/) !== null
-  let esSata = norm.match(/(SATA|2\.5|3\.5|HDD|RIGIDO)/) !== null || (!esM2 && norm.match(/(SSD|DISCO)/) !== null)
-
+  
+  let esM2 = norm.includes('M.2') || norm.includes('NVME') || norm.includes('2280')
+  let esSata = norm.includes('SATA') || norm.includes('2.5') || norm.includes('3.5') || norm.includes('HDD') || norm.includes('RIGIDO') || (!esM2 && (norm.includes('SSD') || norm.includes('DISCO')))
+  
   let formato = 'ATX'
-  if (norm.includes('ITX')) formato = 'ITX'
-  else if (norm.match(/(MICRO-ATX|MATX|M-ATX|H610|A520|B660M|B760M|B550M|B650M)/)) formato = 'MICRO-ATX'
+  if (norm.includes('MINI-ITX') || norm.includes('ITX')) formato = 'ITX'
+  else if (norm.includes('MICRO-ATX') || norm.includes('MATX') || norm.includes('M-ATX') || norm.includes('H610') || norm.includes('A520') || norm.includes('B660M') || norm.includes('B760M') || norm.includes('B550M') || norm.includes('B650M')) formato = 'MICRO-ATX'
 
+  // --- 4. WATTS Y GRÁFICOS ---
   let wattsFuente = 0
   const matchWatts = norm.match(/(\d{3,4})\s*W/)
   if (matchWatts) wattsFuente = parseInt(matchWatts[1], 10)
 
   let wattsGpuRequeridos = 450
-  if (norm.match(/(4090|3090|7900 XTX)/)) wattsGpuRequeridos = 850
-  else if (norm.match(/(4080|3080|7900 XT)/)) wattsGpuRequeridos = 750
-  else if (norm.match(/(4070|3070|6800|7800)/)) wattsGpuRequeridos = 650
-  else if (norm.match(/(4060|3060|6700|7600)/)) wattsGpuRequeridos = 550
+  if (norm.includes('4090') || norm.includes('3090') || norm.includes('7900 XTX')) wattsGpuRequeridos = 850
+  else if (norm.includes('4080') || norm.includes('3080') || norm.includes('7900 XT')) wattsGpuRequeridos = 750
+  else if (norm.includes('4070') || norm.includes('3070') || norm.includes('6800') || norm.includes('7800')) wattsGpuRequeridos = 650
+  else if (norm.includes('4060') || norm.includes('3060') || norm.includes('6700') || norm.includes('7600')) wattsGpuRequeridos = 550
 
-  const tieneGraficosIntegrados = norm.match(/(3000G|5600G|5700G|4600G|3200G|VEGA|UHD)/) !== null || (!norm.endsWith('F') && !norm.includes(' KF') && norm.match(/(I3|I5|I7|I9)/) !== null)
+  const tieneGraficosIntegrados = norm.includes('3000G') || norm.includes('5600G') || norm.includes('5700G') || norm.includes('4600G') || norm.includes('3200G') || norm.includes('VEGA') || norm.includes('UHD') || (!norm.endsWith('F') && !norm.includes(' KF') && (norm.includes('I3') || norm.includes('I5') || norm.includes('I7') || norm.includes('I9')))
 
   return { socket, ramType, ramSlots, m2Slots, sataSlots, esM2, esSata, formato, wattsFuente, wattsGpuRequeridos, tieneGraficosIntegrados }
 }

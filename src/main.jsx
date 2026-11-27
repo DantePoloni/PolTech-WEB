@@ -9,37 +9,36 @@ import Reservar from './pages/Reservar.jsx'
 import Gracias from './pages/Gracias.jsx'
 import ComparadorPrecios from './pages/Comparadorprecios.jsx'
 import ArmadoPC from './pages/ArmadoPC.jsx'
-import MisArmados from './pages/MisArmados.jsx' 
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { trackPageview } from '../lib/analytics.js';
+import MisArmados from './pages/MisArmados.jsx'
+
+// IMPORTS DEL ÁREA PRIVADA
+import PrivateRoute from './components/PrivateRoute.jsx'
+import PersonalLogin from './pages/PersonalLogin.jsx'
+import PersonalInicio from './pages/PersonalInicio.jsx'
+import PersonalDesarrolloWeb from './pages/PersonalDesarrolloWeb.jsx'
+import PersonalReparacion from './pages/PersonalReparacion.jsx'
+import PersonalProspectos from './pages/PersonalProspectos.jsx' // <-- NUEVO IMPORT
+
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { trackPageview } from '../lib/analytics.js'
 
 const showComparador = import.meta.env.VITE_ENABLE_COMPARADOR === 'true'
 const showArmado = import.meta.env.VITE_ENABLE_ARMADO === 'true'
 
-// Este componente no muestra nada en pantalla.
-// Su único trabajo es "escuchar" cuando cambia la URL
-// y avisarle a Google Analytics.
 function AnalyticsTracker() {
-  const location = useLocation();
-
-  useEffect(() => {
-    trackPageview(location.pathname + location.search);
-  }, [location]);
-
-  return null;
+  const location = useLocation()
+  useEffect(() => { 
+    trackPageview(location.pathname + location.search) 
+  }, [location])
+  return null
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
       <SmoothScroll>
-        <BrowserRouter
-  future={{
-    v7_startTransition: true,
-    v7_relativeSplatPath: true,
-  }}
->
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<Home />} />
@@ -48,6 +47,23 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/mis-armados" element={<MisArmados />} />
             {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
             {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
+            
+            {/* RUTA DE LOGIN: PÚBLICA (para ingresar la clave) */}
+            <Route path="/personal" element={<PersonalLogin />} />
+            
+            {/* RUTAS PROTEGIDAS (requieren contraseña) */}
+            <Route path="/personal/inicio" element={
+              <PrivateRoute><PersonalInicio /></PrivateRoute>
+            } />
+            <Route path="/personal/desarrollo-web" element={
+              <PrivateRoute><PersonalDesarrolloWeb /></PrivateRoute>
+            } />
+            <Route path="/personal/reparacion" element={
+              <PrivateRoute><PersonalReparacion /></PrivateRoute>
+            } />
+            <Route path="/personal/prospectos" element={
+              <PrivateRoute><PersonalProspectos /></PrivateRoute>
+            } />
           </Routes>
         </BrowserRouter>
       </SmoothScroll>

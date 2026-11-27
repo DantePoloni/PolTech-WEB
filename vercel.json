@@ -6,4 +6,5 @@
   "crons": [
     { "path": "/api/cron/actualizar-precios", "schedule": "0 9 * * *" }
   ]
+  
 }
