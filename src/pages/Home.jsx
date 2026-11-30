@@ -3,8 +3,12 @@ import { useLocation } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
+import DiagnosticoRapido from '../components/DiagnosticoRapido.jsx'
+import TrabajosPC from '../components/TrabajosPC.jsx'
 import CuidadoPC from '../components/CuidadoPC.jsx'
 import ResenasGoogle from '../components/ResenasGoogle.jsx'
+import SobrePolTech from '../components/SobrePolTech.jsx'
+import FaqSection, { faqSchema } from '../components/FaqSection.jsx'
 import RedesSociales from '../components/RedesSociales.jsx'
 import CookieBanner from '../components/CookieBanner.jsx'
 import Footer from '../components/Footer.jsx'
@@ -59,14 +63,18 @@ export default function Home() {
         title="PolTech | Reparación y mantenimiento de PCs en Buenos Aires"
         description="Reparación, limpieza, armado y mantenimiento de PCs en Buenos Aires. Presupuesto sin cargo."
         path="/"
-        schema={localBusinessSchema}
+        schema={[localBusinessSchema, faqSchema]}
       />
       <Header />
       <main>
         <Hero />
         <Services />
+        <DiagnosticoRapido />
+        <TrabajosPC />
         <CuidadoPC />
         <ResenasGoogle />
+        <SobrePolTech />
+        <FaqSection />
         <RedesSociales />
       </main>
       <Footer />

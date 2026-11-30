@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
+import Seo from '../components/Seo.jsx'
 
 export default function Gracias() {
   return (
     <div className="min-h-screen bg-white text-inkdark flex flex-col">
+      <Seo
+        title="Turno confirmado | PolTech"
+        description="Confirmación de turno en PolTech."
+        path="/gracias"
+        noindex={true}
+      />
       <Header />
       <main className="flex-1 flex items-center justify-center px-6 py-20">
         <div className="max-w-md w-full text-center bg-ice border border-hairline rounded-2xl p-8 md:p-10">

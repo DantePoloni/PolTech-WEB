@@ -12,6 +12,7 @@ import ComparadorPrecios from './pages/Comparadorprecios.jsx'
 import ArmadoPC from './pages/ArmadoPC.jsx'
 import MisArmados from './pages/MisArmados.jsx'
 import Portafolio from './pages/Portafolio.jsx'
+import PrivacidadGarantia from './pages/PrivacidadGarantia.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { trackPageview } from '../lib/analytics.js'
 
@@ -41,6 +42,8 @@ function AnimatedRoutes() {
           <Route path="/mis-armados" element={<MisArmados />} />
           <Route path="/portafolio" element={<Portafolio />} />
           <Route path="/desarrollo-web" element={<Portafolio />} />
+          <Route path="/privacidad" element={<PrivacidadGarantia />} />
+          <Route path="/garantia" element={<PrivacidadGarantia />} />
           {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
           {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
           <Route path="*" element={<NotFound />} />

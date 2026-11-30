@@ -24,12 +24,17 @@ export default function Seo({ title, description, path = '/', schema, noindex = 
       <meta property="og:locale" content="es_AR" />
       <meta property="og:site_name" content="PolTech" />
 
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={DEFAULT_IMAGE} />
 
-      {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
+      {schema &&
+        (Array.isArray(schema) ? schema : [schema]).map((item, idx) => (
+          <script key={idx} type="application/ld+json">
+            {JSON.stringify(item)}
+          </script>
+        ))}
     </Helmet>
   )
 }
