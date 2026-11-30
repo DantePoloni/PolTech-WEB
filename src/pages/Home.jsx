@@ -6,7 +6,6 @@ import Services from '../components/Services.jsx'
 import CuidadoPC from '../components/CuidadoPC.jsx'
 import Promos from '../components/Promos.jsx'
 import RedesSociales from '../components/RedesSociales.jsx'
-import ContactoBanner from '../components/ContactoBanner.jsx'
 import CookieBanner from '../components/CookieBanner.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
@@ -69,7 +68,6 @@ export default function Home() {
         <CuidadoPC />
         <Promos />
         <RedesSociales />
-        <ContactoBanner />
       </main>
       <Footer />
       <CookieBanner />

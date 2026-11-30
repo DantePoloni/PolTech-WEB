@@ -338,10 +338,13 @@ export default function Portafolio() {
 
               <div className="mt-8 flex items-center gap-5 flex-wrap">
                 <a
-                  href="#proyectos"
+                  href={WHATSAPP_WEB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary no-underline"
                 >
-                  Ver muestras reales ↓
+                  <WhatsAppIcon />
+                  <span>Consultar por WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -534,33 +537,6 @@ export default function Portafolio() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Banner */}
-        <section className="bg-white py-16 md:py-20">
-          <div className="max-w-[1140px] mx-auto px-6">
-            <div className="bg-cyanbrand text-navy rounded-2xl p-8 md:p-12 grid md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-7">
-                <h2 className="font-display font-bold text-[30px] md:text-[38px] leading-[1.1] tracking-tight text-navy">
-                  ¿Querés una web así para tu negocio?
-                </h2>
-                <p className="text-navy/80 text-[16px] mt-3 leading-relaxed max-w-[480px]">
-                  Contanos a qué te dedicás y te armamos una propuesta clara, con tiempos reales y lista para salir online.
-                </p>
-              </div>
-              <div className="md:col-span-5 flex items-start md:justify-end">
-                <a
-                  href={WHATSAPP_WEB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-navy text-white hover:bg-[#0B172A] rounded-xl px-5 py-3 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
-                >
-                  <WhatsAppIcon />
-                  <span>Consultar por WhatsApp</span>
-                </a>
-              </div>
             </div>
           </div>
         </section>

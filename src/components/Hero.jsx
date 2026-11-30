@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import poltechMark from '../assets/poltech-mark.svg'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
+
+const WHATSAPP_URL = 'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20mi%20PC'
 
 export default function Hero() {
   return (
@@ -15,10 +18,19 @@ export default function Hero() {
               Reparación, mantenimiento y armado de computadoras de escritorio. Te ayudamos a resolver el problema, sin vueltas.
             </p>
 
-            <div className="mt-8 flex items-center gap-6 flex-wrap">
-              <Link to="/servicios" className="btn-primary no-underline">
-                Ver servicios ↗
+            <div className="mt-8 flex items-center gap-3.5 flex-wrap">
+              <Link to="/reservar" className="btn-primary no-underline">
+                Reservar turno online ↗
               </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-hairline bg-white hover:bg-ice text-inkdark font-semibold text-sm px-5 py-3 rounded-lg transition-colors no-underline"
+              >
+                <WhatsAppIcon />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
 

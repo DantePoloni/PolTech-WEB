@@ -6,6 +6,7 @@ import './index.css'
 import SmoothScroll from './components/SmoothScroll.jsx'
 import Home from './pages/Home.jsx'
 import Servicios from './pages/Servicios.jsx'
+import PolTechSoftware from './pages/PolTechSoftware.jsx'
 import Reservar from './pages/Reservar.jsx'
 import Gracias from './pages/Gracias.jsx'
 import ComparadorPrecios from './pages/Comparadorprecios.jsx'
@@ -34,6 +35,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/servicios" element={<Servicios />} />
+            <Route path="/software" element={<PolTechSoftware />} />
             <Route path="/reservar" element={<Reservar />} />
             <Route path="/gracias" element={<Gracias />} />
             <Route path="/mis-armados" element={<MisArmados />} />

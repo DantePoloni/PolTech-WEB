@@ -8,6 +8,7 @@ const showComparador = import.meta.env.VITE_ENABLE_COMPARADOR === 'true'
 const pageLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/servicios', label: 'Servicios' },
+  { to: '/software', label: 'PolTech Software' },
   { to: '/portafolio', label: 'Desarrollo Web / Portafolio' },
 ]
 

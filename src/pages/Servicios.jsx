@@ -3,48 +3,92 @@ import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
-import ContactoBanner from '../components/ContactoBanner.jsx'
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
-const AREAS_SERVICIO = [
+const WHATSAPP_URL =
+  'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20un%20servicio%20para%20mi%20PC'
+
+const CATEGORIAS = [
+  'Todos',
+  'Mantenimiento',
+  'Diagnóstico y Hardware',
+  'Software de PC',
+  'Armado y Upgrades',
+  'Web y Software',
+]
+
+const TODOS_LOS_SERVICIOS = [
   {
-    numero: '01',
-    titulo: 'Diagnóstico y reparación',
-    desc: 'Para equipos que no encienden, se reinician solos, muestran pantalla azul o rinden por debajo de lo normal.',
-    incluye: [
-      'Revisión integral de hardware y estabilidad',
-      'Pruebas de estrés en CPU, GPU, RAM y fuente',
-      'Diagnóstico claro antes de reemplazar cualquier pieza',
-    ],
+    cat: 'Mantenimiento',
+    titulo: 'Limpieza interna completa',
+    desc: 'Remoción de polvo en gabinete, ventiladores, disipadores y filtros para mejorar el flujo de aire.',
   },
   {
-    numero: '02',
-    titulo: 'Limpieza y mantenimiento',
-    desc: 'Quitamos el polvo acumulado, renovamos pasta térmica y revisamos el flujo de aire para bajar temperaturas y ruido.',
-    incluye: [
-      'Limpieza interna completa de gabinete y ventiladores',
-      'Cambio de pasta térmica de buena conductividad',
-      'Control de temperaturas y orden de cables',
-    ],
+    cat: 'Mantenimiento',
+    titulo: 'Cambio de pasta térmica',
+    desc: 'Recambio de compuesto térmico en procesador y revisión de contacto térmico para bajar temperaturas.',
   },
   {
-    numero: '03',
-    titulo: 'Software y sistema operativo',
-    desc: 'Puesta a punto desde cero o recuperación para que Windows, drivers y programas respondan rápido y sin errores.',
-    incluye: [
-      'Instalación limpia de sistema operativo y drivers oficiales',
-      'Respaldo previo de archivos si el equipo lo permite',
-      'Optimización de inicio, actualizaciones y estabilidad',
-    ],
+    cat: 'Mantenimiento',
+    titulo: 'Limpieza + sistema operativo + drivers',
+    desc: 'Puesta a punto integral de hardware y software para que tu computadora quede lista para usar.',
   },
   {
-    numero: '04',
-    titulo: 'Armado y mejoras de PC',
-    desc: 'Armamos tu computadora desde cero o analizamos qué conviene actualizar para sacarle más rendimiento a tu equipo actual.',
-    incluye: [
-      'Armado prolijo con gestión de cables y pruebas completas',
-      'Asesoramiento de compatibilidad (SSD, RAM, GPU, fuente)',
-      'Instalación de componentes nuevos y verificación térmica',
-    ],
+    cat: 'Mantenimiento',
+    titulo: 'Instalación de cooler / disipador líquido',
+    desc: 'Montaje de refrigeración por aire o líquida verificando compatibilidad física con tu gabinete.',
+  },
+  {
+    cat: 'Diagnóstico y Hardware',
+    titulo: 'Diagnóstico técnico de PC',
+    desc: 'Revisión integral cuando el equipo no enciende, se reinicia solo, tira pantalla azul o pierde rendimiento.',
+  },
+  {
+    cat: 'Diagnóstico y Hardware',
+    titulo: 'Cambio de componentes',
+    desc: 'Reemplazo de piezas defectuosas (fuente, memoria, almacenamiento, placa madre o gráfica) con pruebas de estabilidad.',
+  },
+  {
+    cat: 'Software de PC',
+    titulo: 'Instalación de sistema operativo',
+    desc: 'Instalación limpia de Windows u otro sistema operativo configurado desde cero.',
+  },
+  {
+    cat: 'Software de PC',
+    titulo: 'Instalación de drivers oficiales',
+    desc: 'Controladores actualizados de chipset, video, audio y red verificados para tu modelo exacto.',
+  },
+  {
+    cat: 'Software de PC',
+    titulo: 'Formateo y respaldo de archivos',
+    desc: 'Respaldo previo de tus carpetas cuando el disco lo permite y formateo completo sin basura acumulada.',
+  },
+  {
+    cat: 'Software de PC',
+    titulo: 'Optimización de rendimiento',
+    desc: 'Ajuste de programas al inicio, servicios en segundo plano, energía y estabilidad general del sistema.',
+  },
+  {
+    cat: 'Software de PC',
+    titulo: 'Instalaciones a pedido (programas extras)',
+    desc: 'Configuración de herramientas específicas de estudio, oficina o edición según lo que necesitás usar.',
+  },
+  {
+    cat: 'Armado y Upgrades',
+    titulo: 'Armado completo de PC a medida',
+    desc: 'Ensamblado prolijo con gestión de cables, configuración de BIOS y pruebas de carga térmicas.',
+  },
+  {
+    cat: 'Armado y Upgrades',
+    titulo: 'Asesoramiento de mejoras (Upgrades)',
+    desc: 'Evaluamos qué componente conviene actualizar primero (SSD, RAM, GPU o fuente) según tu presupuesto y uso.',
+  },
+  {
+    cat: 'Web y Software',
+    titulo: 'Desarrollo web y software a medida',
+    desc: 'Páginas web rápidas, catálogos, sistemas internos, turneros y herramientas digitales bajo nuestra división PolTech Software.',
+    to: '/software',
+    toLabel: 'Ir a PolTech Software →',
   },
 ]
 
@@ -77,7 +121,7 @@ const FAQS = [
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Servicio técnico, mantenimiento y armado de PCs — PolTech',
+  name: 'Servicio técnico, mantenimiento, armado de PCs y software — PolTech',
   provider: {
     '@type': 'LocalBusiness',
     name: 'PolTech',
@@ -88,20 +132,26 @@ const serviceSchema = {
 }
 
 export default function Servicios() {
+  const [categoriaActiva, setCategoriaActiva] = useState('Todos')
   const [faqAbierta, setFaqAbierta] = useState(0)
+
+  const serviciosVisibles =
+    categoriaActiva === 'Todos'
+      ? TODOS_LOS_SERVICIOS
+      : TODOS_LOS_SERVICIOS.filter((s) => s.cat === categoriaActiva)
 
   return (
     <div className="min-h-screen bg-white text-inkdark flex flex-col">
       <Seo
-        title="Servicios para PC | PolTech"
-        description="Reparación, limpieza, cambio de pasta térmica, instalación de Windows, mejoras y armado de PC en Buenos Aires."
+        title="Todos los Servicios | PolTech"
+        description="Reparación, diagnóstico, limpieza interna, cambio de pasta térmica, formateo, instalación de Windows, armado de PC y desarrollo de software en PolTech."
         path="/servicios"
         schema={serviceSchema}
       />
       <Header />
 
       <main className="flex-1">
-        {/* Hero */}
+        {/* Hero con los 2 botones arriba de todo */}
         <section className="bg-white py-16 md:py-24">
           <div className="max-w-[1140px] mx-auto px-6">
             <Link
@@ -116,50 +166,89 @@ export default function Servicios() {
 
             <div className="max-w-[780px]">
               <h1 className="hero-title text-[40px] sm:text-[56px] lg:text-[64px] text-inkdark">
-                Servicio técnico y armado de PCs, sin vueltas.
+                Todos nuestros servicios, en un solo lugar.
               </h1>
               <p className="text-slateink text-[17px] leading-relaxed max-w-[600px] mt-5">
-                Diagnóstico claro, mantenimiento preventivo, reinstalación de software y armado completo de computadoras de escritorio en Buenos Aires.
+                Desde diagnóstico, limpieza y armado de computadoras hasta puesta a punto de software y desarrollo digital con PolTech Software.
               </p>
+
+              <div className="mt-8 flex items-center gap-3.5 flex-wrap">
+                <Link to="/reservar" className="btn-primary no-underline">
+                  Reservar turno online ↗
+                </Link>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-hairline bg-white hover:bg-ice text-inkdark font-semibold text-sm px-5 py-3 rounded-lg transition-colors no-underline"
+                >
+                  <WhatsAppIcon />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Áreas de servicio en detalle */}
+        {/* Catálogo completo de servicios */}
         <section className="bg-ice py-20 md:py-24">
           <div className="max-w-[1140px] mx-auto px-6">
-            <div className="max-w-[580px] mb-12">
-              <h2 className="section-title text-inkdark">
-                Qué trabajos hacemos
-              </h2>
-              <p className="text-slateink mt-3 text-[15.5px] leading-relaxed">
-                Cada intervención apunta a resolver el problema concreto de tu equipo sin cambios innecesarios.
-              </p>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-[560px]">
+                <h2 className="section-title text-inkdark">
+                  Todo lo que hacemos en PolTech
+                </h2>
+                <p className="text-slateink mt-3 text-[15.5px] leading-relaxed">
+                  Filtrá por área para ver cada trabajo de hardware, mantenimiento, software o desarrollo web.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIAS.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoriaActiva(cat)}
+                    className={`text-[13px] px-3.5 py-2 rounded-lg border transition-colors ${
+                      categoriaActiva === cat
+                        ? 'bg-navy text-white border-navy font-semibold'
+                        : 'bg-white text-slateink border-hairline hover:text-inkdark'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {AREAS_SERVICIO.map((area) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {serviciosVisibles.map((item) => (
                 <article
-                  key={area.titulo}
-                  className="bg-white border border-hairline rounded-2xl p-7 shadow-sm"
+                  key={item.titulo}
+                  className="bg-white border border-hairline rounded-2xl p-6 flex flex-col justify-between shadow-sm"
                 >
-                  <span className="font-mono text-xs font-semibold text-[#0284C7]">
-                    {area.numero}
-                  </span>
-                  <h3 className="font-display font-bold text-[22px] text-inkdark mt-2 mb-2.5">
-                    {area.titulo}
-                  </h3>
-                  <p className="text-slateink text-[14.5px] leading-relaxed mb-5">
-                    {area.desc}
-                  </p>
-                  <ul className="space-y-2">
-                    {area.incluye.map((punto) => (
-                      <li key={punto} className="text-[13.5px] text-inkdark flex items-start gap-2">
-                        <span className="text-[#0284C7] font-bold shrink-0">✓</span>
-                        <span>{punto}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div>
+                    <span className="font-mono text-[11px] font-semibold text-[#0284C7] uppercase tracking-wide">
+                      {item.cat}
+                    </span>
+                    <h3 className="font-display font-bold text-[19px] text-inkdark mt-2 mb-2.5 leading-snug">
+                      {item.titulo}
+                    </h3>
+                    <p className="text-slateink text-[14px] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  {item.to && (
+                    <div className="mt-5 pt-3.5 border-t border-hairline">
+                      <Link
+                        to={item.to}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
+                      >
+                        {item.toLabel}
+                      </Link>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
@@ -240,9 +329,6 @@ export default function Servicios() {
             </div>
           </div>
         </section>
-
-        {/* Único bloque de contacto: principal a /reservar + secundario WhatsApp */}
-        <ContactoBanner />
       </main>
 
       <Footer />
