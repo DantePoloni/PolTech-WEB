@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
@@ -8,9 +8,6 @@ import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const WHATSAPP_WEB_URL =
   'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20el%20desarrollo%20de%20una%20p%C3%A1gina%20web'
-
-const showArmado = import.meta.env.VITE_ENABLE_ARMADO === 'true'
-const showComparador = import.meta.env.VITE_ENABLE_COMPARADOR === 'true'
 
 const STACK_ICONS = {
   React: (
@@ -198,13 +195,6 @@ const STACK = [
   },
 ]
 
-const CATEGORIAS_FILTRO = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'web', label: 'Sitios Web' },
-  { id: 'catalogo', label: 'Catálogo / Buscador' },
-  { id: 'sistema', label: 'Sistemas a medida' },
-]
-
 const PROYECTOS = [
   {
     id: 'sanctuary-body-art',
@@ -232,50 +222,6 @@ const PROYECTOS = [
     external: true,
     linkLabel: 'Visitar tareafina.vercel.app ↗',
   },
-  {
-    id: 'poltech-web',
-    categorias: ['web', 'sistema'],
-    estado: 'En producción',
-    titulo: 'PolTech — Sitio Corporativo y Sistema de Turnos',
-    resumen:
-      'Web pública de alto contraste orientada a conversión con agenda de turnos online conectada a API serverless, mapa de cobertura en CABA y analítica.',
-    stack: ['React', 'JavaScript', 'TailwindCSS', 'HTML', 'CSS', 'Vercel'],
-    imagen: '/portfolio-poltech.jpg',
-    link: '/',
-    linkLabel: 'Ver sitio en vivo ↗',
-  },
-  ...(showArmado
-    ? [
-        {
-          id: 'auto-armador',
-          categorias: ['sistema'],
-          estado: 'En producción',
-          titulo: 'Armador de PC con Motor de Compatibilidad',
-          resumen:
-            'Asistente interactivo por presupuesto y uso que arma configuraciones compatibles validando sockets, slots de memoria y potencia en tiempo real.',
-          stack: ['React', 'JavaScript', 'TailwindCSS', 'Vercel'],
-          imagen: '/portfolio-armador.jpg',
-          link: '/armado-pc',
-          linkLabel: 'Probar armador ↗',
-        },
-      ]
-    : []),
-  ...(showComparador
-    ? [
-        {
-          id: 'comparador-precios',
-          categorias: ['catalogo'],
-          estado: 'En producción',
-          titulo: 'Comparador Multi-Tienda en Tiempo Real',
-          resumen:
-            'Buscador unificado que consulta y ordena precios de hardware entre múltiples tiendas argentinas con caché y enlaces directos.',
-          stack: ['React', 'JavaScript', 'TailwindCSS', 'Vercel'],
-          imagen: '/portfolio-comparador.jpg',
-          link: '/comparador-precios',
-          linkLabel: 'Probar comparador ↗',
-        },
-      ]
-    : []),
 ]
 
 const FORMATOS = [
@@ -309,14 +255,9 @@ const FORMATOS = [
 ]
 
 export default function Portafolio() {
-  const [filtro, setFiltro] = useState('todos')
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
-
-  const proyectosVisibles =
-    filtro === 'todos' ? PROYECTOS : PROYECTOS.filter((p) => p.categorias.includes(filtro))
 
   return (
     <div className="min-h-screen bg-white text-inkdark flex flex-col">
@@ -367,36 +308,17 @@ export default function Portafolio() {
         {/* Muestras reales en producción */}
         <section id="proyectos" className="bg-ice py-20 md:py-24">
           <div className="max-w-[1140px] mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div>
-                <h2 className="section-title text-inkdark">
-                  Muestras reales en producción
-                </h2>
-                <p className="text-slateink mt-3 text-[15.5px] leading-relaxed max-w-[540px]">
-                  Sitios y aplicaciones web reales publicadas y funcionando hoy en internet.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {CATEGORIAS_FILTRO.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setFiltro(cat.id)}
-                    className={`text-[13px] px-3.5 py-2 rounded-lg border transition-colors ${
-                      filtro === cat.id
-                        ? 'bg-navy text-white border-navy font-semibold'
-                        : 'bg-white text-slateink border-hairline hover:text-inkdark'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
+            <div className="mb-10">
+              <h2 className="section-title text-inkdark">
+                Muestras reales en producción
+              </h2>
+              <p className="text-slateink mt-3 text-[15.5px] leading-relaxed max-w-[540px]">
+                Sitios y aplicaciones web reales publicadas y funcionando hoy en internet.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {proyectosVisibles.map((proy) => (
+              {PROYECTOS.map((proy) => (
                 <article
                   key={proy.id}
                   className="bg-white border border-hairline rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-cyanbrand transition-colors group"
