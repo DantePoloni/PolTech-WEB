@@ -1,6 +1,6 @@
 # PolTech Web
 
-Sitio web oficial de **PolTech** (reparación, mantenimiento y armado de PCs en CABA / GBA) junto con su **portafolio de desarrollo web**, herramientas interactivas de armado y comparación de hardware, sistema de turnos online y panel interno privado.
+Sitio web oficial de **PolTech** (reparación, mantenimiento y armado de PCs en CABA / GBA) junto con su **portafolio de desarrollo web**, herramientas interactivas de armado y comparación de hardware, y sistema de turnos online.
 
 ---
 
@@ -8,9 +8,9 @@ Sitio web oficial de **PolTech** (reparación, mantenimiento y armado de PCs en 
 
 - **Frontend:** React 18, Vite 5, React Router DOM 6, Tailwind CSS 3, `react-helmet-async`, `lenis`
 - **Backend / Serverless:** Vercel Functions (`api/`)
-- **Base de datos y caché:** Vercel KV (`@vercel/kv` / Upstash Redis)
+- **Caché:** Vercel KV (`@vercel/kv` / Upstash Redis)
 - **Emails:** Resend API (`RESEND_API_KEY`)
-- **Scraping y planillas:** `puppeteer-core`, `@sparticuz/chromium`, `cheerio`, `xlsx`
+- **Scraping:** `puppeteer-core`, `@sparticuz/chromium`, `cheerio`
 
 ---
 
@@ -22,34 +22,22 @@ PolTech-main/
 │   ├── reservar.js              # Envío de turnos por email via Resend
 │   ├── armado/
 │   │   └── opciones.js          # Scraping + caché KV por categoría para Armado de PC
-│   ├── comparador/
-│   │   └── buscar.js            # Búsqueda unificada entre tiendas con caché KV
-│   ├── personal/
-│   │   ├── login.js             # Login al panel privado (cookie HttpOnly + alerta Resend)
-│   │   └── verify.js            # Verificación de sesión activa
-│   └── prospectos/              # CRUD protegido por sesión para prospectos en KV
-│       ├── index.js             # GET lista de prospectos
-│       ├── upload.js            # POST importación desde Excel (.xlsx/.xls)
-│       ├── toggle-contactado.js # POST alternar estado contactado
-│       ├── agregar/index.js     # POST alta manual de prospecto
-│       └── eliminar/index.js    # DELETE baja por ID
+│   └── comparador/
+│       └── buscar.js            # Búsqueda unificada entre tiendas con caché KV
 ├── lib/                         # Módulos compartidos del backend y utilidades
-│   ├── auth.js                  # Validación de cookie de sesión y entorno KV
 │   ├── analytics.js             # Tracking de vistas con Google Analytics (gtag)
 │   └── scrapers/                # Scrapers por tienda (FullH4rd, Maximus, Venex, CompraGamer)
 ├── public/                      # Archivos estáticos servidos desde la raíz (/, /robots.txt, etc.)
-├── scripts/
-│   └── seed-prospectos.js       # Carga inicial opcional de 60 prospectos a Vercel KV
 ├── src/
 │   ├── assets/
 │   │   └── poltech-mark.svg     # Isotipo vectorial principal
 │   ├── components/              # Componentes reutilizables y secciones de Home / Portafolio
-│   ├── pages/                   # Páginas públicas y rutas privadas (/personal/*)
+│   ├── pages/                   # Páginas públicas de la aplicación
 │   ├── utils/                   # Motor de auto-armado y persistencia de armados en cookies
 │   ├── index.css                # Estilos Tailwind + animaciones CSS
 │   └── main.jsx                 # Entrypoint, React Router y analytics
 ├── index.html                   # Meta tags base, Open Graph, Google Fonts y gtag
-├── tailwind.config.js           # Tokens visuales (público + tema oscuro /personal)
+├── tailwind.config.js           # Tokens visuales y tipografías
 ├── vercel.json                  # Rewrites SPA + API
 └── vite.config.js               # Configuración Vite + middleware local para /api/* en dev
 ```
@@ -58,7 +46,6 @@ PolTech-main/
 
 ## Rutas de la aplicación
 
-### Públicas
 - `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `Promos`, `Proceso`, `Zonas`, `RedesSociales`, `ContactoBanner`)
 - `/portafolio` y `/desarrollo-web` — Portafolio web, stack tecnológico, muestras reales y visor interactivo `PrioridadesWeb`
 - `/reservar` — Formulario de solicitud de turnos conectado a `POST /api/reservar`
@@ -66,14 +53,6 @@ PolTech-main/
 - `/mis-armados` — Armados guardados localmente en cookies
 - `/armado-pc` — Armador de PC con validación de compatibilidad *(habilitado con `VITE_ENABLE_ARMADO=true`)*
 - `/comparador-precios` — Buscador comparativo multi-tienda *(habilitado con `VITE_ENABLE_COMPARADOR=true`)*
-
-### Panel privado (`/personal/*`)
-Protegido mediante `<PrivateRoute>` + cookie HttpOnly `poltech_session`:
-- `/personal` — Acceso con contraseña
-- `/personal/inicio` — Selector de áreas internas
-- `/personal/desarrollo-web` — Accesos del área web
-- `/personal/prospectos` — Gestor de prospectos (alta manual, carga por Excel, filtros y seguimiento de contactados)
-- `/personal/reparacion` — Módulo interno de taller en desarrollo
 
 ---
 
@@ -83,11 +62,9 @@ Copiá `.env.example` como `.env.local` (o `.env`) para correr en local y config
 
 | Variable | Uso |
 | :--- | :--- |
-| `RESEND_API_KEY` | API key de Resend para `/api/reservar` y alertas de login |
+| `RESEND_API_KEY` | API key de Resend para `/api/reservar` |
 | `KV_REST_API_URL` | URL REST de Vercel KV / Upstash Redis |
 | `KV_REST_API_TOKEN` | Token de escritura/lectura de Vercel KV |
-| `PERSONAL_PASSWORD` | Contraseña de ingreso a `/personal` |
-| `PERSONAL_SECRET_KEY` | Valor secreto validado en la cookie `poltech_session` |
 | `VITE_ENABLE_ARMADO` | `"true"` para activar `/armado-pc` y su enlace en el menú |
 | `VITE_ENABLE_COMPARADOR` | `"true"` para activar `/comparador-precios` y su enlace en el menú |
 
@@ -110,15 +87,6 @@ npm run vercel
 # Build de producción
 npm run build
 ```
-
-### Base de datos inicial (Vercel KV)
-El panel de prospectos lee la clave `prospectos` de Vercel KV. Si alguna vez necesitás inicializar una base vacía desde cero con los 60 registros iniciales:
-
-```bash
-node --env-file=.env scripts/seed-prospectos.js
-```
-
-Por seguridad, el script no sobreescribe si ya existen datos en `prospectos` (requiere `--force` para reemplazar).
 
 ---
 
