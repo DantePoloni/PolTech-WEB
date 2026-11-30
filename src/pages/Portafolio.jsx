@@ -4,6 +4,7 @@ import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo from '../components/Seo.jsx'
 import PrioridadesWeb from '../components/PrioridadesWeb.jsx'
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const WHATSAPP_WEB_URL =
   'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20el%20desarrollo%20de%20una%20p%C3%A1gina%20web'
@@ -337,18 +338,10 @@ export default function Portafolio() {
 
               <div className="mt-8 flex items-center gap-5 flex-wrap">
                 <a
-                  href={WHATSAPP_WEB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#proyectos"
                   className="btn-primary no-underline"
                 >
-                  Solicitar presupuesto ↗
-                </a>
-                <a
-                  href="#proyectos"
-                  className="text-sm font-semibold text-inkdark hover:text-navy transition-colors no-underline"
-                >
-                  Ver muestras reales
+                  Ver muestras reales ↓
                 </a>
               </div>
             </div>
@@ -538,14 +531,6 @@ export default function Portafolio() {
 
                   <div className="pt-4 border-t border-hairline flex items-center justify-between gap-2">
                     <span className="font-mono text-xs text-slateink">Cotización a medida</span>
-                    <a
-                      href={WHATSAPP_WEB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
-                    >
-                      Consultar ↗
-                    </a>
                   </div>
                 </div>
               ))}
@@ -565,21 +550,16 @@ export default function Portafolio() {
                   Contanos a qué te dedicás y te armamos una propuesta clara, con tiempos reales y lista para salir online.
                 </p>
               </div>
-              <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3">
+              <div className="md:col-span-5 flex items-start md:justify-end">
                 <a
                   href={WHATSAPP_WEB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-navy text-white hover:bg-[#0B172A] rounded-xl px-5 py-3 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
                 >
-                  Consultar por mi web ↗
+                  <WhatsAppIcon />
+                  <span>Consultar por WhatsApp</span>
                 </a>
-                <Link
-                  to="/"
-                  className="border border-navy/25 text-navy hover:bg-navy/10 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
-                >
-                  Ver servicio técnico de PC ↗
-                </Link>
               </div>
             </div>
           </div>

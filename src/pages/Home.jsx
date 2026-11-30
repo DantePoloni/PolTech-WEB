@@ -5,8 +5,6 @@ import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
 import CuidadoPC from '../components/CuidadoPC.jsx'
 import Promos from '../components/Promos.jsx'
-import Proceso from '../components/Proceso.jsx'
-import Zonas, { barrios } from '../components/Zonas.jsx'
 import RedesSociales from '../components/RedesSociales.jsx'
 import ContactoBanner from '../components/ContactoBanner.jsx'
 import CookieBanner from '../components/CookieBanner.jsx'
@@ -19,7 +17,7 @@ const localBusinessSchema = {
   name: 'PolTech',
   image: `${SITE_URL}/og-image.jpg`,
   description:
-    'Reparación, limpieza, armado y mantenimiento de PCs a domicilio o en taller, en el noroeste de la Ciudad de Buenos Aires.',
+    'Reparación, limpieza, armado y mantenimiento de PCs a domicilio o en taller, en la Ciudad de Buenos Aires.',
   url: `${SITE_URL}/`,
   telephone: '+5491139580738',
   priceRange: '$$',
@@ -29,7 +27,7 @@ const localBusinessSchema = {
     addressRegion: 'CABA',
     addressCountry: 'AR',
   },
-  areaServed: barrios.map((name) => ({ '@type': 'Place', name })),
+  areaServed: 'Ciudad Autónoma de Buenos Aires',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -60,7 +58,7 @@ export default function Home() {
     <div className="bg-white text-inkdark min-h-screen">
       <Seo
         title="PolTech | Reparación y mantenimiento de PCs en Buenos Aires"
-        description="Reparación, limpieza, armado y mantenimiento de PCs en Villa del Parque, Villa Devoto, Floresta y otros barrios de Buenos Aires. Presupuesto sin cargo."
+        description="Reparación, limpieza, armado y mantenimiento de PCs en Buenos Aires. Presupuesto sin cargo."
         path="/"
         schema={localBusinessSchema}
       />
@@ -70,8 +68,6 @@ export default function Home() {
         <Services />
         <CuidadoPC />
         <Promos />
-        <Proceso />
-        <Zonas />
         <RedesSociales />
         <ContactoBanner />
       </main>

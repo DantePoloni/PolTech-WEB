@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 
 const WHATSAPP_URL = 'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20mi%20PC'
 
@@ -17,20 +18,21 @@ export default function ContactoBanner() {
           </div>
 
           <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3">
+            <Link
+              to="/reservar"
+              className="bg-navy text-white hover:bg-[#0B172A] rounded-xl px-5 py-3 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
+            >
+              Reservar turno online ↗
+            </Link>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-navy text-white hover:bg-[#0B172A] rounded-xl px-5 py-3 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
+              className="border border-navy/30 bg-white/25 text-navy hover:bg-navy/10 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
             >
-              WhatsApp de PolTech ↗
+              <WhatsAppIcon />
+              <span>WhatsApp</span>
             </a>
-            <Link
-              to="/reservar"
-              className="border border-navy/25 text-navy hover:bg-navy/10 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors inline-flex items-center gap-2 no-underline"
-            >
-              Reservar turno online ↗
-            </Link>
           </div>
         </div>
       </div>

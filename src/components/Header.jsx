@@ -9,7 +9,6 @@ const pageLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/servicios', label: 'Servicios' },
   { to: '/portafolio', label: 'Desarrollo Web / Portafolio' },
-  { to: '/reservar', label: 'Reservar turno' },
 ]
 
 const toolLinks = [
@@ -117,49 +116,36 @@ export default function Header() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/reservar"
-              className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold transition-colors duration-300 whitespace-nowrap no-underline ${
-                isDark
-                  ? 'bg-cyanbrand text-navy hover:bg-cyanglow'
-                  : 'bg-navy text-white hover:bg-[#0B172A]'
-              }`}
-            >
-              Consultar ↗
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMenuAbierto((v) => !v)}
-              aria-expanded={menuAbierto}
-              aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
-              className={`inline-flex items-center gap-2.5 h-10 px-3.5 rounded-lg border text-[13.5px] font-semibold transition-colors duration-300 relative z-50 ${
-                useDarkButton
-                  ? 'border-white/20 bg-white/10 hover:bg-white/15 text-white'
-                  : 'border-hairline bg-white hover:bg-ice text-inkdark'
-              }`}
-            >
-              <span className="hidden sm:inline">Menú</span>
-              <span className="flex flex-col justify-center items-center gap-[4.5px] w-4 h-4">
-                <span
-                  className={`h-[1.5px] w-4 transition-all duration-300 ease-out origin-center ${
-                    useDarkButton ? 'bg-white' : 'bg-inkdark'
-                  } ${menuAbierto ? 'rotate-45 translate-y-[6px]' : ''}`}
-                />
-                <span
-                  className={`h-[1.5px] w-4 transition-all duration-200 ease-out ${
-                    useDarkButton ? 'bg-white' : 'bg-inkdark'
-                  } ${menuAbierto ? 'opacity-0' : 'opacity-100'}`}
-                />
-                <span
-                  className={`h-[1.5px] w-4 transition-all duration-300 ease-out origin-center ${
-                    useDarkButton ? 'bg-white' : 'bg-inkdark'
-                  } ${menuAbierto ? '-rotate-45 -translate-y-[6px]' : ''}`}
-                />
-              </span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMenuAbierto((v) => !v)}
+            aria-expanded={menuAbierto}
+            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            className={`inline-flex items-center gap-2.5 h-10 px-3.5 rounded-lg border text-[13.5px] font-semibold transition-colors duration-300 relative z-50 shrink-0 ${
+              useDarkButton
+                ? 'border-white/20 bg-white/10 hover:bg-white/15 text-white'
+                : 'border-hairline bg-white hover:bg-ice text-inkdark'
+            }`}
+          >
+            <span className="hidden sm:inline">Menú</span>
+            <span className="flex flex-col justify-center items-center gap-[4.5px] w-4 h-4">
+              <span
+                className={`h-[1.5px] w-4 transition-all duration-300 ease-out origin-center ${
+                  useDarkButton ? 'bg-white' : 'bg-inkdark'
+                } ${menuAbierto ? 'rotate-45 translate-y-[6px]' : ''}`}
+              />
+              <span
+                className={`h-[1.5px] w-4 transition-all duration-200 ease-out ${
+                  useDarkButton ? 'bg-white' : 'bg-inkdark'
+                } ${menuAbierto ? 'opacity-0' : 'opacity-100'}`}
+              />
+              <span
+                className={`h-[1.5px] w-4 transition-all duration-300 ease-out origin-center ${
+                  useDarkButton ? 'bg-white' : 'bg-inkdark'
+                } ${menuAbierto ? '-rotate-45 -translate-y-[6px]' : ''}`}
+              />
+            </span>
+          </button>
         </div>
       </header>
 
@@ -262,16 +248,6 @@ export default function Header() {
               </div>
             )}
           </div>
-        </div>
-
-        <div className="pt-6 border-t border-hairline mt-6">
-          <Link
-            to="/reservar"
-            onClick={() => setMenuAbierto(false)}
-            className="block w-full text-center bg-navy text-white font-semibold text-sm px-4 py-3 rounded-lg hover:bg-[#0B172A] transition-colors no-underline"
-          >
-            Consultar ↗
-          </Link>
         </div>
       </aside>
     </>

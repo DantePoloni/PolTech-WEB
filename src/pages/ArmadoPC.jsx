@@ -5,6 +5,7 @@ import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import { ejecutarAutoArmador } from '../utils/autoArmadorEngine'
 import { guardarArmadoActual } from '../utils/armadosGuardados'
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const WHATSAPP_NUMERO = '5491139580738'
 
@@ -667,13 +668,14 @@ export default function ArmadoPC() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-disabled={total === 0}
-                className={`block text-center font-mono text-xs px-3 py-2.5 rounded-lg transition-colors font-bold no-underline ${
+                className={`flex items-center justify-center gap-2 font-mono text-xs px-3 py-2.5 rounded-lg transition-colors font-bold no-underline ${
                   total > 0
                     ? 'bg-cyanbrand text-navy hover:bg-cyanglow'
                     : 'bg-white/10 text-white/40 pointer-events-none cursor-not-allowed'
                 }`}
               >
-                Pedir por WhatsApp
+                <WhatsAppIcon />
+                <span>Pedir por WhatsApp</span>
               </a>
               <button
                 onClick={handleGuardarArmado}

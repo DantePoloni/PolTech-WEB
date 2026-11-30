@@ -1,22 +1,17 @@
 import { Link } from 'react-router-dom'
 
-const showArmado = import.meta.env.VITE_ENABLE_ARMADO === 'true'
-
 const services = [
   {
     title: 'Reparación y diagnóstico',
     desc: 'Si no enciende, se reinicia o muestra errores, revisamos hardware y software para encontrar la causa. También instalamos y configuramos sistemas operativos.',
-    to: '/reservar',
   },
   {
     title: 'Mantenimiento',
     desc: 'Limpieza interna, cambio de pasta térmica y revisión de la refrigeración para cuidar los componentes y su funcionamiento.',
-    to: '/reservar',
   },
   {
     title: 'Armado y mejoras',
     desc: 'Armamos tu PC, evaluamos actualizaciones y optimizamos su rendimiento según lo que necesitás hacer con ella.',
-    to: showArmado ? '/armado-pc' : '/reservar',
   },
 ]
 
@@ -37,21 +32,14 @@ export default function Services() {
           {services.map((s) => (
             <div
               key={s.title}
-              className="grid grid-cols-[1fr_auto] md:grid-cols-[260px_1fr_auto] gap-4 md:gap-8 items-center py-8"
+              className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-3 md:gap-8 items-center py-8"
             >
-              <h3 className="font-display font-bold text-[19px] text-inkdark col-span-2 md:col-span-1">
+              <h3 className="font-display font-bold text-[19px] text-inkdark">
                 {s.title}
               </h3>
               <p className="text-slateink text-[15px] leading-relaxed">
                 {s.desc}
               </p>
-              <Link
-                to={s.to}
-                aria-label={`Consultar sobre ${s.title}`}
-                className="w-10 h-10 rounded-full bg-white border border-hairline shadow-sm flex items-center justify-center text-inkdark hover:bg-navy hover:text-white hover:border-navy transition-colors shrink-0 no-underline font-medium"
-              >
-                ↗
-              </Link>
             </div>
           ))}
         </div>
@@ -61,7 +49,7 @@ export default function Services() {
             to="/servicios"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
           >
-            Ver detalle de servicios y precios ↗
+            Ver detalle de servicios ↗
           </Link>
         </div>
       </div>

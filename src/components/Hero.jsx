@@ -16,14 +16,8 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex items-center gap-6 flex-wrap">
-              <Link to="/reservar" className="btn-primary no-underline">
-                Consultar por mi PC ↗
-              </Link>
-              <Link
-                to="/servicios"
-                className="text-sm font-semibold text-inkdark hover:text-navy transition-colors no-underline"
-              >
-                Ver servicios
+              <Link to="/servicios" className="btn-primary no-underline">
+                Ver servicios ↗
               </Link>
             </div>
           </div>

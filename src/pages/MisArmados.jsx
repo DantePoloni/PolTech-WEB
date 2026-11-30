@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import { obtenerArmadosGuardados, eliminarArmadoGuardado } from '../utils/armadosGuardados'
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const WHATSAPP_NUMERO = '5491139580738'
 const showArmado = import.meta.env.VITE_ENABLE_ARMADO === 'true'
@@ -119,9 +120,10 @@ export default function MisArmados() {
                   href={armarMensajeWhatsApp(armado)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs px-4 py-2 rounded-lg bg-navy text-white hover:bg-[#0B172A] font-semibold transition-colors no-underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs px-4 py-2 rounded-lg bg-navy text-white hover:bg-[#0B172A] font-semibold transition-colors no-underline"
                 >
-                  Pedir por WhatsApp
+                  <WhatsAppIcon />
+                  <span>Pedir por WhatsApp</span>
                 </a>
                 <button
                   onClick={() => handleEliminar(armado.id)}
