@@ -55,6 +55,15 @@ export default function Services() {
             </div>
           ))}
         </div>
+
+        <div className="mt-8 flex justify-end">
+          <Link
+            to="/servicios"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
+          >
+            Ver detalle de servicios y precios ↗
+          </Link>
+        </div>
       </div>
     </section>
   )

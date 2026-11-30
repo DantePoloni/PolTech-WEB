@@ -19,12 +19,12 @@ export default function Hero() {
               <Link to="/reservar" className="btn-primary no-underline">
                 Consultar por mi PC ↗
               </Link>
-              <a
-                href="#servicios"
+              <Link
+                to="/servicios"
                 className="text-sm font-semibold text-inkdark hover:text-navy transition-colors no-underline"
               >
                 Ver servicios
-              </a>
+              </Link>
             </div>
           </div>
 

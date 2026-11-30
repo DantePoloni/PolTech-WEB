@@ -5,17 +5,14 @@ import poltechMark from '../assets/poltech-mark.svg'
 const showArmado = import.meta.env.VITE_ENABLE_ARMADO === 'true'
 const showComparador = import.meta.env.VITE_ENABLE_COMPARADOR === 'true'
 
-const siteLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#como-trabajamos', label: 'Cómo trabajamos' },
-  { href: '#zonas', label: 'Zonas' },
-  { href: '#redes-sociales', label: 'Redes Sociales' },
-  { href: '#contacto', label: 'Contacto' },
+const pageLinks = [
+  { to: '/', label: 'Inicio' },
+  { to: '/servicios', label: 'Servicios' },
+  { to: '/portafolio', label: 'Desarrollo Web / Portafolio' },
+  { to: '/reservar', label: 'Reservar turno' },
 ]
 
-const serviceLinks = [
-  { to: '/portafolio', label: 'Desarrollo Web / Portafolio' },
+const toolLinks = [
   ...(showArmado
     ? [
         { to: '/armado-pc', label: 'Armado de PC' },
@@ -29,13 +26,12 @@ const serviceLinks = [
 
 export default function Header() {
   const location = useLocation()
-  const onHome = location.pathname === '/'
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
     setMenuAbierto(false)
-  }, [location.pathname, location.hash])
+  }, [location.pathname])
 
   useEffect(() => {
     function onKeyDown(e) {
@@ -86,6 +82,13 @@ export default function Header() {
   }, [location.pathname])
 
   const useDarkButton = isDark && !menuAbierto
+
+  const isRouteActive = (to) => {
+    if (to === '/portafolio') {
+      return location.pathname === '/portafolio' || location.pathname === '/desarrollo-web'
+    }
+    return location.pathname === to
+  }
 
   return (
     <>
@@ -207,46 +210,11 @@ export default function Header() {
           <div className="space-y-6">
             <div>
               <span className="font-mono text-[10.5px] text-slateink uppercase tracking-wider block mb-2 border-b border-hairline pb-2">
-                Sitio
+                Páginas
               </span>
               <nav className="flex flex-col">
-                {siteLinks.map((link) => {
-                  const className =
-                    'block py-2.5 text-[15px] font-medium text-slateink hover:text-inkdark transition-colors border-b border-hairline/60 no-underline'
-
-                  return onHome ? (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMenuAbierto(false)}
-                      className={className}
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      to={`/${link.href}`}
-                      onClick={() => setMenuAbierto(false)}
-                      className={className}
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                })}
-              </nav>
-            </div>
-
-            <div>
-              <span className="font-mono text-[10.5px] text-[#0284C7] uppercase tracking-wider block mb-2 border-b border-hairline pb-2 font-semibold">
-                Web y Herramientas
-              </span>
-              <nav className="flex flex-col">
-                {serviceLinks.map((item) => {
-                  const isActive =
-                    location.pathname === item.to ||
-                    (item.to === '/portafolio' && location.pathname === '/desarrollo-web')
-
+                {pageLinks.map((item) => {
+                  const isActive = isRouteActive(item.to)
                   return (
                     <Link
                       key={item.to}
@@ -257,12 +225,42 @@ export default function Header() {
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="text-xs font-mono text-slateink/70">→</span>
+                      <span className={`text-xs font-mono ${isActive ? 'text-cyanbrand' : 'text-slateink/70'}`}>
+                        →
+                      </span>
                     </Link>
                   )
                 })}
               </nav>
             </div>
+
+            {toolLinks.length > 0 && (
+              <div>
+                <span className="font-mono text-[10.5px] text-[#0284C7] uppercase tracking-wider block mb-2 border-b border-hairline pb-2 font-semibold">
+                  Herramientas PC
+                </span>
+                <nav className="flex flex-col">
+                  {toolLinks.map((item) => {
+                    const isActive = isRouteActive(item.to)
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setMenuAbierto(false)}
+                        className={`flex items-center justify-between py-2.5 text-[15px] font-medium border-b border-hairline/60 no-underline transition-colors ${
+                          isActive ? 'text-navy font-semibold' : 'text-slateink hover:text-inkdark'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className={`text-xs font-mono ${isActive ? 'text-cyanbrand' : 'text-slateink/70'}`}>
+                          →
+                        </span>
+                      </Link>
+                    )
+                  })}
+                </nav>
+              </div>
+            )}
           </div>
         </div>
 

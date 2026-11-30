@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function CuidadoPC() {
   const [imgError, setImgError] = useState(false)
@@ -42,12 +43,12 @@ export default function CuidadoPC() {
             <p className="text-white font-medium text-[16px] mt-4">
               No se trata de cambiar todo. Se trata de cuidar lo que tenés.
             </p>
-            <a
-              href="#promos"
+            <Link
+              to="/servicios"
               className="inline-flex items-center gap-2 mt-7 text-sm font-semibold text-cyanbrand hover:text-cyanglow transition-colors no-underline"
             >
               Ver promos y servicios ↗
-            </a>
+            </Link>
           </div>
         </div>
       </div>

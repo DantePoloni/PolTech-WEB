@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
 import SmoothScroll from './components/SmoothScroll.jsx'
 import Home from './pages/Home.jsx'
+import Servicios from './pages/Servicios.jsx'
 import Reservar from './pages/Reservar.jsx'
 import Gracias from './pages/Gracias.jsx'
 import ComparadorPrecios from './pages/Comparadorprecios.jsx'
@@ -27,11 +28,12 @@ function AnalyticsTracker() {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
-      <SmoothScroll>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <SmoothScroll>
           <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/servicios" element={<Servicios />} />
             <Route path="/reservar" element={<Reservar />} />
             <Route path="/gracias" element={<Gracias />} />
             <Route path="/mis-armados" element={<MisArmados />} />
@@ -40,8 +42,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
             {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
           </Routes>
-        </BrowserRouter>
-      </SmoothScroll>
+        </SmoothScroll>
+      </BrowserRouter>
     </HelmetProvider>
   </React.StrictMode>,
 )
