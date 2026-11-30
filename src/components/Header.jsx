@@ -171,68 +171,98 @@ export default function Header() {
       {/* Menú Lateral (Drawer) */}
       <aside
         aria-label="Menú principal"
-        className={`fixed top-0 right-0 h-full w-[290px] sm:w-[340px] bg-white border-l border-hairline shadow-2xl z-50 p-6 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-in-out transform ${
-          menuAbierto ? 'translate-x-0' : 'translate-x-full'
+        aria-hidden={!menuAbierto}
+        data-lenis-prevent
+        className={`fixed top-0 right-0 h-full w-[290px] sm:w-[340px] bg-white border-l border-hairline shadow-2xl z-50 px-6 pb-6 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-in-out transform ${
+          menuAbierto ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
-        <div className="pt-14 space-y-6">
-          <div>
-            <span className="font-mono text-[10.5px] text-slateink uppercase tracking-wider block mb-2 border-b border-hairline pb-2">
-              Sitio
+        <div>
+          <div className="h-[72px] flex items-center justify-between border-b border-hairline mb-6">
+            <span className="font-display font-bold text-[15px] text-inkdark tracking-tight">
+              Menú
             </span>
-            <nav className="flex flex-col">
-              {siteLinks.map((link) => {
-                const className =
-                  'block py-2.5 text-[15px] font-medium text-slateink hover:text-inkdark transition-colors border-b border-hairline/60 no-underline'
-
-                return onHome ? (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuAbierto(false)}
-                    className={className}
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.href}
-                    to={`/${link.href}`}
-                    onClick={() => setMenuAbierto(false)}
-                    className={className}
-                  >
-                    {link.label}
-                  </Link>
-                )
-              })}
-            </nav>
+            <button
+              type="button"
+              onClick={() => setMenuAbierto(false)}
+              aria-label="Cerrar menú"
+              className="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-hairline bg-white hover:bg-ice text-inkdark text-[13.5px] font-semibold transition-colors"
+            >
+              <span>Cerrar</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
           </div>
 
-          <div>
-            <span className="font-mono text-[10.5px] text-[#0284C7] uppercase tracking-wider block mb-2 border-b border-hairline pb-2 font-semibold">
-              Web y Herramientas
-            </span>
-            <nav className="flex flex-col">
-              {serviceLinks.map((item) => {
-                const isActive =
-                  location.pathname === item.to ||
-                  (item.to === '/portafolio' && location.pathname === '/desarrollo-web')
+          <div className="space-y-6">
+            <div>
+              <span className="font-mono text-[10.5px] text-slateink uppercase tracking-wider block mb-2 border-b border-hairline pb-2">
+                Sitio
+              </span>
+              <nav className="flex flex-col">
+                {siteLinks.map((link) => {
+                  const className =
+                    'block py-2.5 text-[15px] font-medium text-slateink hover:text-inkdark transition-colors border-b border-hairline/60 no-underline'
 
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMenuAbierto(false)}
-                    className={`flex items-center justify-between py-2.5 text-[15px] font-medium border-b border-hairline/60 no-underline transition-colors ${
-                      isActive ? 'text-navy font-semibold' : 'text-slateink hover:text-inkdark'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-xs font-mono text-slateink/70">→</span>
-                  </Link>
-                )
-              })}
-            </nav>
+                  return onHome ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMenuAbierto(false)}
+                      className={className}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      to={`/${link.href}`}
+                      onClick={() => setMenuAbierto(false)}
+                      className={className}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                })}
+              </nav>
+            </div>
+
+            <div>
+              <span className="font-mono text-[10.5px] text-[#0284C7] uppercase tracking-wider block mb-2 border-b border-hairline pb-2 font-semibold">
+                Web y Herramientas
+              </span>
+              <nav className="flex flex-col">
+                {serviceLinks.map((item) => {
+                  const isActive =
+                    location.pathname === item.to ||
+                    (item.to === '/portafolio' && location.pathname === '/desarrollo-web')
+
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMenuAbierto(false)}
+                      className={`flex items-center justify-between py-2.5 text-[15px] font-medium border-b border-hairline/60 no-underline transition-colors ${
+                        isActive ? 'text-navy font-semibold' : 'text-slateink hover:text-inkdark'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-xs font-mono text-slateink/70">→</span>
+                    </Link>
+                  )
+                })}
+              </nav>
+            </div>
           </div>
         </div>
 
