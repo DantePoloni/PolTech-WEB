@@ -220,6 +220,19 @@ const PROYECTOS = [
     linkLabel: 'Visitar sanctuarybodyart.com.ar ↗',
   },
   {
+    id: 'tarea-fina-destapaciones',
+    categorias: ['web'],
+    estado: 'Cliente real',
+    titulo: 'Tarea Fina — Servicio de Destapaciones 24hs',
+    resumen:
+      'Sitio web para servicio de destapaciones y cambio de cañerías las 24hs para hogares, comercios y consorcios. Secciones de servicios, galería de trabajos y contacto directo.',
+    stack: ['React', 'JavaScript', 'TailwindCSS', 'HTML', 'CSS', 'Vercel'],
+    imagen: '/portfolio-tareafina.jpg',
+    link: 'https://tareafina.vercel.app/',
+    external: true,
+    linkLabel: 'Visitar tareafina.vercel.app ↗',
+  },
+  {
     id: 'poltech-web',
     categorias: ['web', 'sistema'],
     estado: 'En producción',
