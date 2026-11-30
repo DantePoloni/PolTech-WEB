@@ -48,7 +48,6 @@ PolTech-main/
 
 - `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `Promos`, `RedesSociales`)
 - `/servicios` — Catálogo completo de servicios de PolTech (hardware, limpieza, software y web, sin precios)
-- `/software` — **PolTech Software**: división orientada a software, sistemas web, automatizaciones e integraciones
 - `/portafolio` y `/desarrollo-web` — Portafolio web, stack tecnológico, muestras reales y visor interactivo `PrioridadesWeb`
 - `/reservar` — Formulario de solicitud de turnos conectado a `POST /api/reservar`
 - `/gracias` — Confirmación post-reserva

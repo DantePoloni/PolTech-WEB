@@ -86,9 +86,9 @@ const TODOS_LOS_SERVICIOS = [
   {
     cat: 'Web y Software',
     titulo: 'Desarrollo web y software a medida',
-    desc: 'Páginas web rápidas, catálogos, sistemas internos, turneros y herramientas digitales bajo nuestra división PolTech Software.',
-    to: '/software',
-    toLabel: 'Ir a PolTech Software →',
+    desc: 'Páginas web rápidas, catálogos, sistemas internos, turneros y herramientas digitales hechas a medida.',
+    to: '/portafolio',
+    toLabel: 'Ver portafolio web →',
   },
 ]
 
@@ -169,7 +169,7 @@ export default function Servicios() {
                 Todos nuestros servicios, en un solo lugar.
               </h1>
               <p className="text-slateink text-[17px] leading-relaxed max-w-[600px] mt-5">
-                Desde diagnóstico, limpieza y armado de computadoras hasta puesta a punto de software y desarrollo digital con PolTech Software.
+                Desde diagnóstico, limpieza y armado de computadoras hasta puesta a punto de software y desarrollo web a medida.
               </p>
 
               <div className="mt-8 flex items-center gap-3.5 flex-wrap">
