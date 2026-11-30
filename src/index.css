@@ -196,3 +196,113 @@ html::-webkit-scrollbar {
 .animate-conversion-toast {
   animation: conversionToastPop 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
+
+/* ─── Multi-cursor build animations (PrioridadesWeb) ─────────────── */
+
+/* Stage 0 — cursor A: construye navbar (vuela desde arriba-izquierda) */
+@keyframes cursorBuildNav {
+  0%   { opacity: 0; transform: translate(-80px, -40px) scale(0.6); }
+  12%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  22%  { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  30%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  70%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  85%  { opacity: 0; transform: translate(-40px, -20px) scale(0.7); }
+  100% { opacity: 0; transform: translate(-80px, -40px) scale(0.6); }
+}
+
+/* Stage 0 — cursor B: construye hero (vuela desde arriba-derecha) */
+@keyframes cursorBuildHero {
+  0%   { opacity: 0; transform: translate(100px, -50px) scale(0.6); }
+  12%  { opacity: 0; transform: translate(100px, -50px) scale(0.6); }
+  28%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  38%  { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  46%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  75%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  88%  { opacity: 0; transform: translate(50px, -25px) scale(0.7); }
+  100% { opacity: 0; transform: translate(100px, -50px) scale(0.6); }
+}
+
+/* Stage 0 — cursor C: construye cards (vuela desde abajo-izquierda) */
+@keyframes cursorBuildCards {
+  0%   { opacity: 0; transform: translate(-60px, 70px) scale(0.6); }
+  38%  { opacity: 0; transform: translate(-60px, 70px) scale(0.6); }
+  52%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  60%  { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  68%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  85%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  95%  { opacity: 0; transform: translate(-30px, 35px) scale(0.7); }
+  100% { opacity: 0; transform: translate(-60px, 70px) scale(0.6); }
+}
+
+/* Stage 0 — cursor D: coloca CTA (vuela desde abajo-derecha) */
+@keyframes cursorBuildCta {
+  0%   { opacity: 0; transform: translate(80px, 60px) scale(0.6); }
+  55%  { opacity: 0; transform: translate(80px, 60px) scale(0.6); }
+  70%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  78%  { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  86%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  95%  { opacity: 0; transform: translate(40px, 30px) scale(0.7); }
+  100% { opacity: 0; transform: translate(80px, 60px) scale(0.6); }
+}
+
+/* Stage 0 — bloque que se va revelando (construcción) */
+@keyframes blockReveal {
+  0%, 8%  { opacity: 0; transform: translateY(12px) scale(0.97); }
+  22%     { opacity: 1; transform: translateY(0) scale(1); }
+  85%     { opacity: 1; transform: translateY(0) scale(1); }
+  100%    { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Stage 1 — cursor izquierdo empuja hacia el centro */
+@keyframes cursorPushLeft {
+  0%   { opacity: 0; transform: translateX(-60px); }
+  15%  { opacity: 1; transform: translateX(-10px); }
+  40%  { opacity: 1; transform: translateX(28px); }
+  55%  { opacity: 1; transform: translateX(28px); }
+  70%  { opacity: 1; transform: translateX(-10px); }
+  85%  { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 0; transform: translateX(-60px); }
+}
+
+/* Stage 1 — cursor derecho empuja hacia el centro */
+@keyframes cursorPushRight {
+  0%   { opacity: 0; transform: translateX(60px); }
+  15%  { opacity: 1; transform: translateX(10px); }
+  40%  { opacity: 1; transform: translateX(-28px); }
+  55%  { opacity: 1; transform: translateX(-28px); }
+  70%  { opacity: 1; transform: translateX(10px); }
+  85%  { opacity: 0; transform: translateX(60px); }
+  100% { opacity: 0; transform: translateX(60px); }
+}
+
+/* Stage 1 — la web se "aprieta" a formato móvil */
+@keyframes morphToMobile {
+  0%, 10%  { max-width: 100%; width: 100%; border-radius: 12px; }
+  40%, 70% { max-width: 220px; width: 220px; border-radius: 24px; }
+  90%, 100%{ max-width: 100%; width: 100%; border-radius: 12px; }
+}
+
+/* Stage 1 — cursor resize en esquina */
+@keyframes cursorResizeCorner {
+  0%   { opacity: 0; transform: translate(30px, 30px); }
+  20%  { opacity: 1; transform: translate(30px, 30px); }
+  40%  { opacity: 1; transform: translate(-8px, -8px); }
+  60%  { opacity: 1; transform: translate(-8px, -8px); }
+  75%  { opacity: 0; transform: translate(15px, 15px); }
+  100% { opacity: 0; transform: translate(30px, 30px); }
+}
+
+/* Stage 2 — cursor que "tipea" en la barra de búsqueda */
+@keyframes cursorType {
+  0%   { opacity: 0; transform: translate(80px, -20px); }
+  15%  { opacity: 1; transform: translate(0, 0); }
+  25%  { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  32%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  40%  { opacity: 1; transform: translate(20px, 0); }
+  48%  { opacity: 1; transform: translate(40px, 0); }
+  56%  { opacity: 1; transform: translate(60px, 0); }
+  70%  { opacity: 1; transform: translate(60px, 0) scale(0.85); }
+  78%  { opacity: 1; transform: translate(60px, 0) scale(1); }
+  90%  { opacity: 0; transform: translate(80px, 20px); }
+  100% { opacity: 0; transform: translate(80px, -20px); }
+}
