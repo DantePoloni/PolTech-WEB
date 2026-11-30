@@ -20,12 +20,12 @@ export default function PersonalLogin() {
         body: JSON.stringify({ password })
       })
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
 
       if (res.ok) {
         navigate('/personal/inicio')
       } else {
-        setError(data.error || 'Contraseña incorrecta')
+        setError(data.error || `Error del servidor (${res.status})`)
         setPassword('')
       }
     } catch (err) {

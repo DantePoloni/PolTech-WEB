@@ -51,7 +51,7 @@ PolTech-main/
 ├── index.html                   # Meta tags base, Open Graph, Google Fonts y gtag
 ├── tailwind.config.js           # Tokens visuales (público + tema oscuro /personal)
 ├── vercel.json                  # Rewrites SPA + API
-└── vite.config.js               # Configuración Vite + proxy /api -> localhost:3000
+└── vite.config.js               # Configuración Vite + middleware local para /api/* en dev
 ```
 
 ---
@@ -95,17 +95,17 @@ Copiá `.env.example` como `.env.local` (o `.env`) para correr en local y config
 
 ## Scripts y desarrollo local
 
-> **Importante:** `npm run dev` levanta solo Vite (sin las funciones `/api/*` ni conexión directa a Vercel KV). Para probar turnos, scraping, login y prospectos conectado a la base de datos de Vercel en local, usá **`npm run vercel`**.
+`npm run dev` levanta Vite (puerto `5173`) junto con un middleware local que carga `.env`/`.env.local` y ejecuta todas las funciones de `/api/*` conectadas a Vercel KV. También podés usar `npm run vercel` (`vercel dev`) si tenés iniciada sesión con `vercel login`.
 
 ```bash
 # Instalar dependencias
 npm install
 
-# Levantar frontend + APIs serverless + conexión a Vercel KV (recomendado)
-npm run vercel
-
-# Levantar solo el frontend con Vite (puerto 5173)
+# Levantar frontend + APIs /api/* + Vercel KV en local (puerto 5173)
 npm run dev
+
+# Alternativa oficial con Vercel CLI (requiere `vercel login`)
+npm run vercel
 
 # Build de producción
 npm run build
