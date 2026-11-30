@@ -36,6 +36,29 @@ const STACK_ICONS = {
       />
     </svg>
   ),
+  'Next.js': (
+    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+      <defs>
+        <clipPath id="nextjs-circle-clip">
+          <circle cx="12" cy="12" r="10" />
+        </clipPath>
+        <linearGradient id="nextjs-slash-grad" x1="10.5" y1="11.5" x2="17" y2="19.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="nextjs-right-grad" x1="15" y1="8" x2="15" y2="14.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="10" fill="#030914" />
+      <g clipPath="url(#nextjs-circle-clip)">
+        <path d="M8.5 8.1h1.45v7.8H8.5V8.1z" fill="#FFFFFF" />
+        <path d="M14.15 8.1h1.45v6.4h-1.45V8.1z" fill="url(#nextjs-right-grad)" />
+        <path d="M8.5 8.1h1.65l8.75 11.25-1.25.95L8.5 8.1z" fill="url(#nextjs-slash-grad)" />
+      </g>
+    </svg>
+  ),
   TypeScript: (
     <svg viewBox="0 0 24 24" className="w-7 h-7">
       <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#3178C6" />
@@ -100,12 +123,41 @@ const STACK_ICONS = {
       />
     </svg>
   ),
+  Git: (
+    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+      <defs>
+        <clipPath id="git-diamond-clip">
+          <rect x="4.9" y="4.9" width="14.2" height="14.2" rx="2.1" transform="rotate(45 12 12)" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#git-diamond-clip)">
+        <rect x="4.9" y="4.9" width="14.2" height="14.2" rx="2.1" transform="rotate(45 12 12)" fill="#F05032" />
+        <path d="M8.2 4.6L15.4 11.8M12 8.4V15.4" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="12" cy="8.4" r="1.45" fill="#FFFFFF" />
+        <circle cx="15.4" cy="11.8" r="1.45" fill="#FFFFFF" />
+        <circle cx="12" cy="15.4" r="1.45" fill="#FFFFFF" />
+      </g>
+    </svg>
+  ),
+  GitHub: (
+    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="#050B14">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+      />
+    </svg>
+  ),
 }
 
 const STACK = [
   {
     nombre: 'React',
     detalle: 'Interfaces interactivas rápidas y modulares con componentes reutilizables.',
+  },
+  {
+    nombre: 'Next.js',
+    detalle: 'Renderizado rápido, rutas optimizadas y SEO técnico avanzado sobre React.',
   },
   {
     nombre: 'TypeScript',
@@ -134,6 +186,14 @@ const STACK = [
   {
     nombre: 'Cloudflare',
     detalle: 'DNS, CDN global, certificados SSL, caché y protección frente a ataques.',
+  },
+  {
+    nombre: 'Git',
+    detalle: 'Control de versiones ordenado, historial de cambios seguro y trabajo limpio.',
+  },
+  {
+    nombre: 'GitHub',
+    detalle: 'Repositorios en la nube y despliegue automático conectado a producción.',
   },
 ]
 
@@ -227,7 +287,7 @@ const FORMATOS = [
     titulo: 'Sistema o Herramienta a Medida',
     desc: 'Calculadoras, cotizadores, turneros personalizados, paneles internos con clave o integraciones con APIs externas.',
     incluye: [
-      'Desarrollo en React / TypeScript / JavaScript',
+      'Desarrollo en React / Next.js / TypeScript / JavaScript',
       'Backend serverless en Vercel e integraciones API',
       'Panel privado o almacenamiento en base de datos',
     ],
@@ -248,7 +308,7 @@ export default function Portafolio() {
     <div className="min-h-screen bg-white text-inkdark flex flex-col">
       <Seo
         title="Desarrollo Web y Portafolio | PolTech"
-        description="Creación de páginas web con React, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel y Cloudflare. Mirá muestras reales en producción y pedí presupuesto."
+        description="Creación de páginas web con React, Next.js, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel, Cloudflare, Git y GitHub. Mirá muestras reales en producción y pedí presupuesto."
         path="/portafolio"
       />
       <Header />
@@ -272,7 +332,7 @@ export default function Portafolio() {
                 Páginas web rápidas, claras y listas para vender.
               </h1>
               <p className="text-slateink text-[17px] leading-relaxed max-w-[600px] mt-5">
-                Diseñamos y desarrollamos sitios web a medida con React, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel y Cloudflare. Sin plantillas lentas, con foco en diseño limpio y consultas directas.
+                Diseñamos y desarrollamos sitios web a medida con React, Next.js, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel, Cloudflare, Git y GitHub. Sin plantillas lentas, con foco en diseño limpio y consultas directas.
               </p>
 
               <div className="mt-8 flex items-center gap-5 flex-wrap">
