@@ -36,10 +36,18 @@ export default async function handler(req, res) {
   const paginaActual = Math.max(1, parseInt(page, 10) || 1);
   const cacheKey = `search:${queryLimpia}:${order}`;
 
+  const hasKv = Boolean(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+
   // 🚀 OPTIMIZACIÓN 1: Caché persistente en Vercel KV (1 hora)
-  const cached = await kv.get(cacheKey);
-  if (cached) {
-    return res.status(200).json({ ...cached, _cached: true });
+  if (hasKv) {
+    try {
+      const cached = await kv.get(cacheKey);
+      if (cached) {
+        return res.status(200).json({ ...cached, _cached: true });
+      }
+    } catch (kvErr) {
+      console.error("Error leyendo caché KV en buscar:", kvErr);
+    }
   }
 
   let browser;
@@ -74,7 +82,13 @@ export default async function handler(req, res) {
     };
 
     // 🚀 Guardar en caché por 1 hora (3600 segundos)
-    await kv.set(cacheKey, responseData, { ex: 3600 });
+    if (hasKv) {
+      try {
+        await kv.set(cacheKey, responseData, { ex: 3600 });
+      } catch (kvSetErr) {
+        console.error("Error guardando caché KV en buscar:", kvSetErr);
+      }
+    }
 
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).json(responseData);

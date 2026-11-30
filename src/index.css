@@ -32,19 +32,7 @@ html::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
 
-/* Grilla técnica de fondo, fija y sutil — el detalle "tecnológico"
-   sin recargar la página con degradados. */
-.tech-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-
 @layer components {
-  .section-line {
-    @apply border-t border-hairline;
-  }
   .hero-title {
     @apply font-display font-bold tracking-[-0.03em] leading-[1.02];
   }
@@ -54,9 +42,6 @@ html::-webkit-scrollbar {
   .btn-primary {
     @apply inline-flex items-center gap-2 bg-navy text-white font-semibold text-sm px-5 py-3 rounded-lg transition-all duration-150 hover:bg-[#0B172A] hover:-translate-y-0.5;
   }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 text-inkdark font-semibold text-sm px-4 py-3 rounded-lg transition-colors duration-150 hover:text-navy hover:bg-ice;
-  }
   .field-input-light {
     @apply bg-white border border-hairline rounded-lg px-3.5 py-3 text-inkdark text-[14.5px] outline-none transition-colors duration-200 focus:border-cyanbrand w-full placeholder:text-slateink/60;
     color-scheme: light;
@@ -64,18 +49,6 @@ html::-webkit-scrollbar {
   .field-label-light {
     @apply font-mono text-[11px] tracking-[0.08em] uppercase text-slateink;
   }
-  .field-input {
-    @apply bg-bg border border-line rounded-md px-3.5 py-3 text-ink text-[14.5px] outline-none transition-colors duration-200 focus:border-blue w-full;
-    color-scheme: dark;
-  }
-  .field-label {
-    @apply font-mono text-[11px] tracking-[0.08em] uppercase text-muted;
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes blink {

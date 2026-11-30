@@ -1,5 +1,6 @@
 import { kv } from '@vercel/kv'
 import XLSX from 'xlsx'
+import { guardProspectosRequest } from '../../lib/auth.js'
 
 export const config = {
   api: {
@@ -10,12 +11,10 @@ export const config = {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Método no permitido' })
-  }
+  if (!guardProspectosRequest(req, res, 'POST')) return
 
   try {
-    const { base64File } = req.body
+    const { base64File } = req.body || {}
     if (!base64File) return res.status(400).json({ error: 'No se recibió el archivo' })
 
     const buffer = Buffer.from(base64File.split(',')[1], 'base64')

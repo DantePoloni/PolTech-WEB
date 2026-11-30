@@ -64,14 +64,22 @@ export default async function handler(req, res) {
     return
   }
 
+const escapeHtml = (value = '') =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
   const html = `
     <h2>Nuevo turno solicitado — PolTech</h2>
-    <p><strong>Email:</strong> ${email}</p>
-    <p><strong>Teléfono:</strong> ${phone}</p>
-    <p><strong>Barrio:</strong> ${neighborhood}</p>
-    <p><strong>Fecha:</strong> ${date}</p>
-    <p><strong>Hora:</strong> ${time}</p>
-    <p><strong>Descripción del problema:</strong><br>${String(description).replace(/\n/g, '<br>')}</p>
+    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+    <p><strong>Teléfono:</strong> ${escapeHtml(phone)}</p>
+    <p><strong>Barrio:</strong> ${escapeHtml(neighborhood)}</p>
+    <p><strong>Fecha:</strong> ${escapeHtml(date)}</p>
+    <p><strong>Hora:</strong> ${escapeHtml(time)}</p>
+    <p><strong>Descripción del problema:</strong><br>${escapeHtml(description).replace(/\n/g, '<br>')}</p>
   `
 
   try {

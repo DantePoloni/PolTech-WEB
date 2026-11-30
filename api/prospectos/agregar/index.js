@@ -1,43 +1,49 @@
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Método no permitido' })
-  }
+import { kv } from '@vercel/kv'
+import { guardProspectosRequest } from '../../../lib/auth.js'
 
-  if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) {
-    return res.status(500).json({ error: 'Faltan las variables de entorno de Vercel KV.' })
-  }
+export default async function handler(req, res) {
+  if (!guardProspectosRequest(req, res, 'POST')) return
 
   try {
-    const { kv } = await import('@vercel/kv')
-    const { nombre, rubro, zona, localidad, direccion, googleMaps, potencialWeb } = req.body
+    const {
+      nombre,
+      rubro,
+      zona,
+      localidad,
+      direccion,
+      contacto,
+      googleMaps,
+      potencialWeb,
+    } = req.body || {}
 
     if (!nombre || !rubro) {
       return res.status(400).json({ error: 'Nombre y rubro son obligatorios' })
     }
 
-    const prospectos = await kv.get('prospectos') || []
-    const maxId = prospectos.reduce((max, p) => Math.max(max, parseInt(p.id) || 0), 0)
-    
+    const prospectos = (await kv.get('prospectos')) || []
+    const maxId = prospectos.reduce((max, p) => Math.max(max, parseInt(p.id, 10) || 0), 0)
+    const nuevoId = maxId + 1
+
     const nuevoProspecto = {
-  id: nuevoId.toString(),
-  nombre,
-  rubro,
-  zona: zona || '',
-  localidad: localidad || '',
-  direccion: direccion || '',
-  contacto: contacto || '',
-  potencialWeb: potencialWeb || 'Tal vez necesite una',
-  contactado: false, // ✅ NUEVO
-  fechaContactado: null, // ✅ NUEVO
-  fechaAgregado: new Date().toISOString()
-}
+      id: String(nuevoId),
+      nombre: String(nombre).trim(),
+      rubro: String(rubro).trim(),
+      zona: String(zona || '').trim(),
+      localidad: String(localidad || '').trim(),
+      direccion: String(direccion || '').trim(),
+      contacto: String(contacto || googleMaps || '').trim(),
+      potencialWeb: String(potencialWeb || 'Tal vez necesite una').trim(),
+      contactado: false,
+      fechaContactado: null,
+      fechaAgregado: new Date().toISOString(),
+    }
 
     prospectos.push(nuevoProspecto)
     await kv.set('prospectos', prospectos)
 
-    res.status(201).json(nuevoProspecto)
+    return res.status(201).json(nuevoProspecto)
   } catch (error) {
     console.error('Error al agregar prospecto:', error)
-    res.status(500).json({ error: 'Error interno del servidor' })
+    return res.status(500).json({ error: 'Error interno del servidor' })
   }
 }

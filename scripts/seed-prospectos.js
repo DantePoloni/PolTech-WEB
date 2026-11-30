@@ -67,10 +67,18 @@ const prospectosIniciales = [
 async function seed() {
   try {
     console.log('🔄 Conectando a Vercel KV...')
+    const existentes = (await kv.get('prospectos')) || []
+    const forzar = process.argv.includes('--force')
+
+    if (existentes.length > 0 && !forzar) {
+      console.log(`⚠️ Ya hay ${existentes.length} prospectos en Vercel KV. No se sobreescribió nada.`)
+      console.log('   Si realmente querés reemplazarlos por los 60 iniciales, ejecutá con --force.')
+      return
+    }
+
     console.log(`📊 Cargando ${prospectosIniciales.length} prospectos...`)
-    
     await kv.set('prospectos', prospectosIniciales)
-    
+
     console.log(`✅ ${prospectosIniciales.length} prospectos cargados exitosamente en Vercel KV`)
     console.log('🎉 ¡Listo! Ya podés verlos en /personal/prospectos')
   } catch (error) {

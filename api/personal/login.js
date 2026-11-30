@@ -1,11 +1,11 @@
 // api/personal/login.js
 
 function getClientIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
+  const forwarded = req.headers?.['x-forwarded-for'];
   if (forwarded) {
     return forwarded.split(',')[0].trim();
   }
-  return req.headers['x-real-ip'] || req.socket.remoteAddress || 'Desconocida';
+  return req.headers?.['x-real-ip'] || req.socket?.remoteAddress || 'Desconocida';
 }
 
 async function getIpLocation(ip) {
@@ -73,20 +73,29 @@ async function enviarAlertaLogin(ip, ipInfo, userAgent) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
-  
-  const { password } = req.body;
+
+  const expectedPassword = process.env.PERSONAL_PASSWORD;
+  const secretKey = process.env.PERSONAL_SECRET_KEY;
+  if (!expectedPassword || !secretKey) {
+    return res.status(500).json({ error: 'Faltan configurar PERSONAL_PASSWORD o PERSONAL_SECRET_KEY en el servidor.' });
+  }
+
+  const { password } = req.body || {};
   const ip = getClientIp(req);
   const userAgent = req.headers['user-agent'] || 'Desconocido';
 
-  if (password === process.env.PERSONAL_PASSWORD) {
+  if (password === expectedPassword) {
     const ipInfo = await getIpLocation(ip);
     
     // Disparamos el email en background (no bloqueamos el login)
     enviarAlertaLogin(ip, ipInfo, userAgent).catch(err => console.error('Fallo alerta:', err));
 
+    const isHttps = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+    const secureFlag = isHttps ? '; Secure' : '';
+
     res.setHeader(
       'Set-Cookie',
-      `poltech_session=${process.env.PERSONAL_SECRET_KEY}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=86400`
+      `poltech_session=${secretKey}; Path=/; HttpOnly${secureFlag}; SameSite=Strict; Max-Age=86400`
     );
     return res.status(200).json({ success: true });
   }
