@@ -1,9 +1,14 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
+import CuidadoPC from '../components/CuidadoPC.jsx'
 import Promos from '../components/Promos.jsx'
+import Proceso from '../components/Proceso.jsx'
 import Zonas, { barrios } from '../components/Zonas.jsx'
 import RedesSociales from '../components/RedesSociales.jsx'
+import ContactoBanner from '../components/ContactoBanner.jsx'
 import CookieBanner from '../components/CookieBanner.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
@@ -33,13 +38,26 @@ const localBusinessSchema = {
   },
   sameAs: [
     'https://www.instagram.com/poltech.arg/',
-    'https://www.tiktok.com/@poltech.arg'
+    'https://www.tiktok.com/@poltech.arg',
   ],
 }
 
 export default function Home() {
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    if (!hash) return
+    const timer = setTimeout(() => {
+      const target = document.querySelector(hash)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+      }
+    }, 60)
+    return () => clearTimeout(timer)
+  }, [hash])
+
   return (
-    <>
+    <div className="bg-white text-inkdark min-h-screen">
       <Seo
         title="PolTech | Reparación y mantenimiento de PCs en Buenos Aires"
         description="Reparación, limpieza, armado y mantenimiento de PCs en Villa del Parque, Villa Devoto, Floresta y otros barrios de Buenos Aires. Presupuesto sin cargo."
@@ -50,15 +68,15 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
-        <div className="max-w-[1120px] mx-auto px-7"><div className="section-line" /></div>
+        <CuidadoPC />
         <Promos />
-        <div className="max-w-[1120px] mx-auto px-7"><div className="section-line" /></div>
+        <Proceso />
         <Zonas />
-        <div className="max-w-[1120px] mx-auto px-7"><div className="section-line" /></div>
         <RedesSociales />
+        <ContactoBanner />
       </main>
       <Footer />
       <CookieBanner />
-    </>
+    </div>
   )
 }

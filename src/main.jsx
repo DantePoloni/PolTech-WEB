@@ -10,6 +10,7 @@ import Gracias from './pages/Gracias.jsx'
 import ComparadorPrecios from './pages/Comparadorprecios.jsx'
 import ArmadoPC from './pages/ArmadoPC.jsx'
 import MisArmados from './pages/MisArmados.jsx'
+import Portafolio from './pages/Portafolio.jsx'
 
 // IMPORTS DEL ÁREA PRIVADA
 import PrivateRoute from './components/PrivateRoute.jsx'
@@ -45,6 +46,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/reservar" element={<Reservar />} />
             <Route path="/gracias" element={<Gracias />} />
             <Route path="/mis-armados" element={<MisArmados />} />
+            <Route path="/portafolio" element={<Portafolio />} />
+            <Route path="/desarrollo-web" element={<Portafolio />} />
             {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
             {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
             

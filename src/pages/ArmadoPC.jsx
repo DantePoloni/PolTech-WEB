@@ -1,6 +1,8 @@
 // src/pages/ArmadoPC.jsx
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
 import { ejecutarAutoArmador } from '../utils/autoArmadorEngine'
 import { guardarArmadoActual } from '../utils/armadosGuardados'
 
@@ -67,15 +69,13 @@ function extraerEspecificaciones(nombre = '') {
   const norm = (nombre || '').toUpperCase()
   let socket = null
 
-  // 🚨 FIX 1: Búsqueda directa de la palabra del socket (muchas tiendas lo ponen explícito)
   if (norm.includes('AM5') || norm.includes('SOCKET AM5')) socket = 'AM5'
   else if (norm.includes('AM4') || norm.includes('SOCKET AM4')) socket = 'AM4'
   else if (norm.includes('LGA1851')) socket = 'LGA1851'
   else if (norm.includes('LGA1700')) socket = 'LGA1700'
   else if (norm.includes('LGA1200')) socket = 'LGA1200'
   else if (norm.includes('LGA1151')) socket = 'LGA1151'
-  
-  // Si no lo encontró directo, usamos las reglas de procesadores
+
   if (!socket) {
     const ryzenMatch = norm.match(/RYZEN\s+[3579]\s+(\d{4})/)
     if (ryzenMatch) {
@@ -108,44 +108,27 @@ function extraerEspecificaciones(nombre = '') {
     else if (norm.includes('H410') || norm.includes('H470') || norm.includes('H510') || norm.includes('B460') || norm.includes('B560') || norm.includes('Z490') || norm.includes('Z590')) socket = 'LGA1200'
   }
 
-  // --- 2. FALLBACK POR CHIPSET (Para Motherboards) ---
-  if (!socket) {
-    if (norm.includes('A320') || norm.includes('A420') || norm.includes('A520') ||
-        norm.includes('B350') || norm.includes('B450') || norm.includes('B550') ||
-        norm.includes('X370') || norm.includes('X470') || norm.includes('X570')) socket = 'AM4'
-    else if (norm.includes('A620') || norm.includes('B650') || norm.includes('B840') ||
-             norm.includes('B850') || norm.includes('X670') || norm.includes('X870')) socket = 'AM5'
-    else if (norm.includes('H610') || norm.includes('H670') || norm.includes('B660') ||
-             norm.includes('B760') || norm.includes('Z690') || norm.includes('Z790') ||
-             norm.includes('H770') || norm.includes('W680')) socket = 'LGA1700'
-    else if (norm.includes('H410') || norm.includes('H470') || norm.includes('H510') ||
-             norm.includes('B460') || norm.includes('B560') || norm.includes('Z490') ||
-             norm.includes('Z590')) socket = 'LGA1200'
-  }
-
-  // --- 3. DETECCIÓN DE RAM, SLOTS Y FORMATO ---
   let ramType = null
   if (/\bDDR5\b/.test(norm) || /\bD5\b/.test(norm)) ramType = 'DDR5'
   else if (/\bDDR4\b/.test(norm) || /\bD4\b/.test(norm)) ramType = 'DDR4'
-  
+
   if (!ramType) {
     if (socket === 'AM5') ramType = 'DDR5'
     if (socket === 'AM4' || socket === 'LGA1200') ramType = 'DDR4'
   }
 
   let ramSlots = 4, m2Slots = 2, sataSlots = 4
-  if (norm.includes('H610') || norm.includes('A320') || norm.includes('A520') || norm.includes('A620') || norm.includes('ITX') || norm.includes('2X DDR') || norm.includes('2 SLOTS') || norm.includes('2DIMM')) { 
-    ramSlots = 2; m2Slots = 1 
+  if (norm.includes('H610') || norm.includes('A320') || norm.includes('A520') || norm.includes('A620') || norm.includes('ITX') || norm.includes('2X DDR') || norm.includes('2 SLOTS') || norm.includes('2DIMM')) {
+    ramSlots = 2; m2Slots = 1
   }
-  
+
   let esM2 = norm.includes('M.2') || norm.includes('NVME') || norm.includes('2280')
   let esSata = norm.includes('SATA') || norm.includes('2.5') || norm.includes('3.5') || norm.includes('HDD') || norm.includes('RIGIDO') || (!esM2 && (norm.includes('SSD') || norm.includes('DISCO')))
-  
+
   let formato = 'ATX'
   if (norm.includes('MINI-ITX') || norm.includes('ITX')) formato = 'ITX'
   else if (norm.includes('MICRO-ATX') || norm.includes('MATX') || norm.includes('M-ATX') || norm.includes('H610') || norm.includes('A520') || norm.includes('B660M') || norm.includes('B760M') || norm.includes('B550M') || norm.includes('B650M')) formato = 'MICRO-ATX'
 
-  // --- 4. WATTS Y GRÁFICOS ---
   let wattsFuente = 0
   const matchWatts = norm.match(/(\d{3,4})\s*W/)
   if (matchWatts) wattsFuente = parseInt(matchWatts[1], 10)
@@ -189,14 +172,13 @@ function obtenerTresDetalles(prod, categoriaClave) {
       else if (norm.includes('G ') || norm.endsWith('G')) graficos = 'Radeon Graphics'
       return [`Socket: ${specs.socket || 'No detectado'}`, `Frecuencia: ${freq}`, `Gráficos: ${graficos}`]
     }
-     case 'motherboard': {
-   return [
-     // 🚨 FIX: Si no detecta el socket, dice "No especificado" en lugar de "Estándar"
-     `Socket: ${specs.socket || 'No especificado'}`,
-     `Formato: ${specs.formato}`,
-     `Memorias: ${specs.ramType || 'DDR4'} (${specs.ramSlots} Slots) | M.2: ${specs.m2Slots}x | SATA: ${specs.sataSlots}x`
-   ]
- }
+    case 'motherboard': {
+      return [
+        `Socket: ${specs.socket || 'No especificado'}`,
+        `Formato: ${specs.formato}`,
+        `Memorias: ${specs.ramType || 'DDR4'} (${specs.ramSlots} Slots) | M.2: ${specs.m2Slots}x | SATA: ${specs.sataSlots}x`
+      ]
+    }
     case 'ram': {
       const matchGb = norm.match(/(\d+)\s*GB/); const gb = matchGb ? `${matchGb[1]}GB` : 'Capacidad Estándar'
       const matchMhz = norm.match(/(\d{4})\s*MHZ/); const mhz = matchMhz ? `${matchMhz[1]} MHz` : ''
@@ -332,7 +314,7 @@ export default function ArmadoPC() {
         permiteExceder: permiteExcederPresupuesto === true, montoExceso: Number(montoExceso) || 0,
         onProgreso: (mensaje) => { setMensajeProgreso(mensaje); setHistorialProgreso((prev) => [...prev, mensaje]) },
       })
-      if (resultado.exito) { setSeleccion(resultado.combo); setPasoWizard(null) } 
+      if (resultado.exito) { setSeleccion(resultado.combo); setPasoWizard(null) }
       else { setErrorAlerta(resultado.mensajeError) }
     } finally { setArmando(false); setMensajeProgreso('') }
   }
@@ -348,7 +330,7 @@ export default function ArmadoPC() {
   const quitarRam = (prodId) => { setSeleccion((prev) => { const rams = prev.ram || []; const idx = rams.findLastIndex((r) => r.id === prodId); if (idx === -1) return prev; const copia = [...rams]; copia.splice(idx, 1); return { ...prev, ram: copia } }) }
   const agregarAlmacenamiento = (prod) => { const specs = extraerEspecificaciones(prod?.nombre || ''); if (specs.esM2 && m2Usados >= specsMother.m2Slots) return; if (specs.esSata && sataUsados >= specsMother.sataSlots) return; setSeleccion((prev) => ({ ...prev, almacenamiento: [...(prev.almacenamiento || []), prod] })) }
   const quitarAlmacenamiento = (prodId) => { setSeleccion((prev) => { const discos = prev.almacenamiento || []; const idx = discos.findLastIndex((d) => d.id === prodId); if (idx === -1) return prev; const copia = [...discos]; copia.splice(idx, 1); return { ...prev, almacenamiento: copia } }) }
-  
+
   const seleccionarProductoUnico = (prod) => { setSeleccion((prev) => { if (prev[categoriaActiva]?.id === prod.id) { const copia = { ...prev }; delete copia[categoriaActiva]; return copia } return { ...prev, [categoriaActiva]: prod } }) }
   const limpiarCategoria = (e, clave) => { e.stopPropagation(); setSeleccion((prev) => { const copia = { ...prev }; if (clave === 'ram') copia.ram = []; else if (clave === 'almacenamiento') copia.almacenamiento = []; else delete copia[clave]; return copia }) }
 
@@ -358,7 +340,6 @@ export default function ArmadoPC() {
     return acc + (seleccion[cat.clave]?.precio || 0)
   }, 0)
 
-  // ✅ CORREGIDO: Typo de sintaxis en la arrow function
   function armarMensajeWhatsApp() {
     const lineas = CATEGORIAS.map((cat) => {
       if (cat.clave === 'ram') {
@@ -392,85 +373,218 @@ export default function ArmadoPC() {
   })
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-inkdark flex flex-col">
       <div className="relative z-[60]"><Header /></div>
+
       {pasoWizard !== null && (
-        <div className="fixed inset-0 z-50 bg-[#000000] flex items-center justify-center p-4">
-          <div className="bg-[#09090b] border border-line rounded-2xl max-w-xl w-full p-6 text-ink shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-hairline rounded-2xl max-w-xl w-full p-6 text-inkdark shadow-2xl relative">
             {pasoWizard === 0 && (
               <div>
-                <h2 className="text-2xl font-bold font-display text-center mb-2">¿Cómo deseas armar tu PC?</h2>
-                <p className="text-muted text-xs text-center mb-6">Selecciona la modalidad que mejor se adapte a ti.</p>
+                <h2 className="text-2xl font-bold font-display text-center text-inkdark mb-2">
+                  ¿Cómo deseas armar tu PC?
+                </h2>
+                <p className="text-slateink text-xs text-center mb-6">
+                  Selecciona la modalidad que mejor se adapte a ti.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <button onClick={() => setPasoWizard(1)} className="flex flex-col text-left p-5 bg-[#121824] border border-blue/40 rounded-xl hover:border-blue transition-all group">
-                    <span className="font-bold text-blue text-base mb-1 group-hover:underline">OPCIÓN A: Auto-armado de PC</span>
-                    <span className="text-xs text-muted leading-relaxed">Eliges para qué la quieres, un presupuesto general y automáticamente se arma la PC ideal y compatible.</span>
+                  <button
+                    onClick={() => setPasoWizard(1)}
+                    className="flex flex-col text-left p-5 bg-ice border border-cyanbrand rounded-xl hover:shadow-md transition-all group"
+                  >
+                    <span className="font-bold text-navy text-base mb-1 group-hover:underline">
+                      OPCIÓN A: Auto-armado de PC
+                    </span>
+                    <span className="text-xs text-slateink leading-relaxed">
+                      Eliges para qué la quieres, un presupuesto general y automáticamente se arma la PC ideal y compatible.
+                    </span>
                   </button>
-                  <button onClick={() => setPasoWizard(null)} className="flex flex-col text-left p-5 bg-[#121217] border border-line rounded-xl hover:border-white/40 transition-all group">
-                    <span className="font-bold text-ink text-base mb-1 group-hover:underline">OPCIÓN B: Armado de cero</span>
-                    <span className="text-xs text-muted leading-relaxed">Eliges tú los componentes uno a uno con nuestro sistema con validación de compatibilidad.</span>
+                  <button
+                    onClick={() => setPasoWizard(null)}
+                    className="flex flex-col text-left p-5 bg-white border border-hairline rounded-xl hover:border-navy/40 transition-all group"
+                  >
+                    <span className="font-bold text-inkdark text-base mb-1 group-hover:underline">
+                      OPCIÓN B: Armado de cero
+                    </span>
+                    <span className="text-xs text-slateink leading-relaxed">
+                      Eliges tú los componentes uno a uno con nuestro sistema con validación de compatibilidad.
+                    </span>
                   </button>
                 </div>
               </div>
             )}
+
             {pasoWizard === 1 && (
               <div>
-                <h2 className="text-xl font-bold font-display text-center mb-2">¿Para qué la vas a usar?</h2>
-                <p className="text-muted text-xs text-center mb-6">Selecciona el uso principal del equipo.</p>
+                <h2 className="text-xl font-bold font-display text-center text-inkdark mb-2">
+                  ¿Para qué la vas a usar?
+                </h2>
+                <p className="text-slateink text-xs text-center mb-6">
+                  Selecciona el uso principal del equipo.
+                </p>
                 <div className="flex flex-col gap-3">
-                  {[{ key: 'trabajo', title: 'Opción A: Trabajo' }, { key: 'estudio', title: 'Opción B: Estudio' }, { key: 'gaming', title: 'Opción C: Gaming' }].map((u) => (
-                    <button key={u.key} onClick={() => { setUsoSeleccionado(u.key); setVarianteSeleccionada(null); setPasoWizard(2) }} className="p-4 bg-[#121217] border border-line rounded-xl hover:border-blue hover:text-blue transition-all font-semibold text-left">{u.title}</button>
+                  {[
+                    { key: 'trabajo', title: 'Opción A: Trabajo' },
+                    { key: 'estudio', title: 'Opción B: Estudio' },
+                    { key: 'gaming', title: 'Opción C: Gaming' },
+                  ].map((u) => (
+                    <button
+                      key={u.key}
+                      onClick={() => { setUsoSeleccionado(u.key); setVarianteSeleccionada(null); setPasoWizard(2) }}
+                      className="p-4 bg-ice border border-hairline rounded-xl hover:border-cyanbrand hover:bg-white transition-all font-semibold text-left text-inkdark"
+                    >
+                      {u.title}
+                    </button>
                   ))}
                 </div>
               </div>
             )}
+
             {pasoWizard === 2 && (
               <div>
-                <h2 className="text-xl font-bold font-display text-center mb-2">Selecciona el perfil específico</h2>
-                <p className="text-muted text-xs text-center mb-6">Elegí la opción que mejor describe tu uso.</p>
+                <h2 className="text-xl font-bold font-display text-center text-inkdark mb-2">
+                  Selecciona el perfil específico
+                </h2>
+                <p className="text-slateink text-xs text-center mb-6">
+                  Elegí la opción que mejor describe tu uso.
+                </p>
                 <div className="flex flex-col gap-2.5 mb-6">
                   {(VARIANTES_USO[usoSeleccionado] || []).map((variante) => (
-                    <button key={variante.id} onClick={() => { setVarianteSeleccionada(variante.id); setPasoWizard(3) }} className={`p-3 text-left rounded-lg border transition-all font-medium text-xs ${ varianteSeleccionada === variante.id ? 'bg-[#121824] border-blue text-ink' : 'bg-[#121217] border-line hover:border-line/80' }`}>{variante.label}</button>
+                    <button
+                      key={variante.id}
+                      onClick={() => { setVarianteSeleccionada(variante.id); setPasoWizard(3) }}
+                      className={`p-3 text-left rounded-lg border transition-all font-medium text-xs ${
+                        varianteSeleccionada === variante.id
+                          ? 'bg-white border-cyanbrand text-inkdark shadow-sm'
+                          : 'bg-ice border-hairline text-inkdark hover:border-cyanbrand'
+                      }`}
+                    >
+                      {variante.label}
+                    </button>
                   ))}
                 </div>
-                <div className="flex gap-3 justify-end"><button onClick={() => setPasoWizard(1)} className="px-4 py-2 border border-line rounded-lg text-xs font-mono text-muted hover:text-ink">Atrás</button></div>
+                <div className="flex gap-3 justify-end">
+                  <button
+                    onClick={() => setPasoWizard(1)}
+                    className="px-4 py-2 border border-hairline bg-white rounded-lg text-xs font-mono text-slateink hover:text-inkdark"
+                  >
+                    Atrás
+                  </button>
+                </div>
               </div>
             )}
+
             {pasoWizard === 3 && (
               <div>
-                <h2 className="text-xl font-bold font-display text-center mb-2">Ingresa tu Presupuesto</h2>
-                <p className="text-muted text-xs text-center mb-6">Buscaremos los componentes más baratos e idóneos.</p>
-                {errorAlerta && (<div className="mb-4 p-3.5 bg-red-950/40 border border-red-600/50 rounded-xl text-red-300 font-mono text-xs text-center">⚠️ {errorAlerta}</div>)}
+                <h2 className="text-xl font-bold font-display text-center text-inkdark mb-2">
+                  Ingresa tu Presupuesto
+                </h2>
+                <p className="text-slateink text-xs text-center mb-6">
+                  Buscaremos los componentes más baratos e idóneos.
+                </p>
+                {errorAlerta && (
+                  <div className="mb-4 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-800 font-mono text-xs text-center">
+                    ⚠️ {errorAlerta}
+                  </div>
+                )}
                 <div className="space-y-6 mb-6">
                   <div>
-                    <div className="flex justify-between font-mono text-xs mb-2"><span className="text-muted">Deslizar Presupuesto:</span><span className="text-ok font-bold">${formatearPrecio(Number(presupuesto))} ARS</span></div>
-                    <input type="range" min="0" max="10000000" step="50000" value={presupuesto} onChange={(e) => setPresupuesto(Number(e.target.value))} className="w-full accent-ok bg-line h-2 rounded-lg cursor-pointer" />
+                    <div className="flex justify-between font-mono text-xs mb-2">
+                      <span className="text-slateink">Deslizar Presupuesto:</span>
+                      <span className="text-navy font-bold">${formatearPrecio(Number(presupuesto))} ARS</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="10000000"
+                      step="50000"
+                      value={presupuesto}
+                      onChange={(e) => setPresupuesto(Number(e.target.value))}
+                      className="w-full accent-cyanbrand bg-hairline h-2 rounded-lg cursor-pointer"
+                    />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs text-muted mb-2">O ingresalo manualmente (ARS):</label>
-                    <input type="number" value={presupuesto} onChange={(e) => setPresupuesto(Number(e.target.value))} className="w-full bg-[#121217] border border-line rounded-lg p-2.5 font-mono text-sm text-ink focus:border-blue outline-none" />
+                    <label className="block font-mono text-xs text-slateink mb-2">
+                      O ingresalo manualmente (ARS):
+                    </label>
+                    <input
+                      type="number"
+                      value={presupuesto}
+                      onChange={(e) => setPresupuesto(Number(e.target.value))}
+                      className="w-full bg-white border border-hairline rounded-lg p-2.5 font-mono text-sm text-inkdark focus:border-cyanbrand outline-none"
+                    />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs text-muted mb-2">¿Se puede exceder este límite de presupuesto?</label>
+                    <label className="block font-mono text-xs text-slateink mb-2">
+                      ¿Se puede exceder este límite de presupuesto?
+                    </label>
                     <div className="flex gap-3">
-                      <button type="button" onClick={() => setPermiteExcederPresupuesto(true)} className={`flex-1 px-4 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${ permiteExcederPresupuesto === true ? 'bg-blue text-black border-blue' : 'bg-[#121217] text-muted border-line hover:text-ink' }`}>Sí</button>
-                      <button type="button" onClick={() => { setPermiteExcederPresupuesto(false); setMontoExceso(0) }} className={`flex-1 px-4 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${ permiteExcederPresupuesto === false ? 'bg-blue text-black border-blue' : 'bg-[#121217] text-muted border-line hover:text-ink' }`}>No</button>
+                      <button
+                        type="button"
+                        onClick={() => setPermiteExcederPresupuesto(true)}
+                        className={`flex-1 px-4 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${
+                          permiteExcederPresupuesto === true
+                            ? 'bg-navy text-white border-navy'
+                            : 'bg-ice text-slateink border-hairline hover:text-inkdark'
+                        }`}
+                      >
+                        Sí
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setPermiteExcederPresupuesto(false); setMontoExceso(0) }}
+                        className={`flex-1 px-4 py-2 rounded-lg text-xs font-mono font-bold border transition-colors ${
+                          permiteExcederPresupuesto === false
+                            ? 'bg-navy text-white border-navy'
+                            : 'bg-ice text-slateink border-hairline hover:text-inkdark'
+                        }`}
+                      >
+                        No
+                      </button>
                     </div>
                   </div>
                   {permiteExcederPresupuesto === true && (
                     <div>
-                      <label className="block font-mono text-xs text-muted mb-2">¿Cuánto más se puede exceder? (ARS)</label>
-                      <input type="number" min="0" value={montoExceso} onChange={(e) => setMontoExceso(Number(e.target.value))} className="w-full bg-[#121217] border border-line rounded-lg p-2.5 font-mono text-sm text-ink focus:border-blue outline-none" placeholder="Ej: 100000" />
+                      <label className="block font-mono text-xs text-slateink mb-2">
+                        ¿Cuánto más se puede exceder? (ARS)
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={montoExceso}
+                        onChange={(e) => setMontoExceso(Number(e.target.value))}
+                        className="w-full bg-white border border-hairline rounded-lg p-2.5 font-mono text-sm text-inkdark focus:border-cyanbrand outline-none"
+                        placeholder="Ej: 100000"
+                      />
                     </div>
                   )}
                 </div>
                 <div className="flex gap-3 justify-end">
-                  <button onClick={() => setPasoWizard(2)} disabled={armando} className="px-4 py-2 border border-line rounded-lg text-xs font-mono text-muted hover:text-ink disabled:opacity-40">Atrás</button>
-                  <button onClick={armarAutoPC} disabled={armando || cargando} className="px-5 py-2.5 bg-ok text-black rounded-lg text-xs font-mono font-bold hover:bg-ok/90 disabled:opacity-50 min-w-[200px]">{armando ? (mensajeProgreso || 'Buscando componentes...') : 'Generar PC Ideal'}</button>
+                  <button
+                    onClick={() => setPasoWizard(2)}
+                    disabled={armando}
+                    className="px-4 py-2 border border-hairline bg-white rounded-lg text-xs font-mono text-slateink hover:text-inkdark disabled:opacity-40"
+                  >
+                    Atrás
+                  </button>
+                  <button
+                    onClick={armarAutoPC}
+                    disabled={armando || cargando}
+                    className="px-5 py-2.5 bg-navy text-white rounded-lg text-xs font-mono font-bold hover:bg-[#0B172A] disabled:opacity-50 min-w-[200px]"
+                  >
+                    {armando ? (mensajeProgreso || 'Buscando componentes...') : 'Generar PC Ideal'}
+                  </button>
                 </div>
                 {armando && historialProgreso.length > 0 && (
                   <div className="mt-4 max-h-40 overflow-y-auto flex flex-col-reverse gap-1.5 pr-1">
-                    {[...historialProgreso].reverse().map((mensaje, i) => (<div key={`${mensaje}-${historialProgreso.length - i}`} className="font-mono text-[11px] text-muted bg-[#121217] border border-line/60 rounded-lg px-3 py-1.5">{mensaje}</div>))}
+                    {[...historialProgreso].reverse().map((mensaje, i) => (
+                      <div
+                        key={`${mensaje}-${historialProgreso.length - i}`}
+                        className="font-mono text-[11px] text-slateink bg-ice border border-hairline rounded-lg px-3 py-1.5"
+                      >
+                        {mensaje}
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -478,9 +592,10 @@ export default function ArmadoPC() {
           </div>
         </div>
       )}
-      <main className="max-w-[1280px] mx-auto px-6 py-8 pb-24">
+
+      <main className="flex-1 w-full max-w-[1280px] mx-auto px-6 py-8 pb-24">
         <div className="flex flex-col lg:flex-row gap-4 mb-8 items-start">
-          <nav className="flex-1 bg-[#09090b] border border-line rounded-xl p-3 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 shadow-lg w-full">
+          <nav className="flex-1 bg-ice border border-hairline rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 w-full">
             {CATEGORIAS.map((cat) => {
               const esRam = cat.clave === 'ram'; const esAlm = cat.clave === 'almacenamiento'
               const prodElegido = !esRam && !esAlm ? seleccion[cat.clave] : null
@@ -488,52 +603,146 @@ export default function ArmadoPC() {
               const tieneSeleccion = prodElegido || (esRam && cantRam > 0) || (esAlm && cantAlm > 0)
               const esActiva = categoriaActiva === cat.clave
               return (
-                <button key={cat.clave} onClick={() => setCategoriaActiva(cat.clave)} className={`flex flex-col items-center justify-between p-2.5 rounded-lg border text-center transition-all h-[95px] relative group ${ esActiva ? 'bg-[#121824] border-blue text-ink' : 'bg-[#121217] border-line/60 text-muted hover:border-line hover:text-ink' }`}>
-                  {tieneSeleccion && (<span onClick={(e) => limpiarCategoria(e, cat.clave)} title="Quitar selección" className="absolute top-1 right-1 w-4 h-4 bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white rounded-full text-[10px] flex items-center justify-center font-bold z-10">✕</span>)}
+                <button
+                  key={cat.clave}
+                  onClick={() => setCategoriaActiva(cat.clave)}
+                  className={`flex flex-col items-center justify-between p-2.5 rounded-xl border text-center transition-all h-[95px] relative group ${
+                    esActiva
+                      ? 'bg-white border-cyanbrand text-inkdark shadow-sm'
+                      : 'bg-white/60 border-hairline text-slateink hover:bg-white hover:text-inkdark'
+                  }`}
+                >
+                  {tieneSeleccion && (
+                    <span
+                      onClick={(e) => limpiarCategoria(e, cat.clave)}
+                      title="Quitar selección"
+                      className="absolute top-1 right-1 w-4 h-4 bg-red-100 text-red-700 hover:bg-red-600 hover:text-white rounded-full text-[10px] flex items-center justify-center font-bold z-10"
+                    >
+                      ✕
+                    </span>
+                  )}
                   {tieneSeleccion ? (
                     <div className="flex flex-col items-center w-full overflow-hidden">
-                      <div className="w-8 h-8 mb-1 flex items-center justify-center bg-white/10 rounded p-1">
+                      <div className="w-8 h-8 mb-1 flex items-center justify-center bg-ice rounded p-1 border border-hairline/60">
                         {prodElegido?.imagen ? (
-                          <img src={prodElegido.imagen} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" onError={(e) => { e.target.onerror = null; e.target.style.display = 'none' }} />
-                        ) : (ICONOS[cat.clave])}
+                          <img
+                            src={prodElegido.imagen}
+                            alt=""
+                            className="max-h-full max-w-full object-contain mix-blend-multiply"
+                            onError={(e) => { e.target.onerror = null; e.target.style.display = 'none' }}
+                          />
+                        ) : (
+                          ICONOS[cat.clave]
+                        )}
                       </div>
-                      <span className="text-[10px] font-medium text-ink line-clamp-1 w-full px-1">{esRam ? `${cantRam}x RAM` : esAlm ? `${cantAlm}x Discos` : prodElegido?.nombre}</span>
+                      <span className="text-[10px] font-medium text-inkdark line-clamp-1 w-full px-1">
+                        {esRam ? `${cantRam}x RAM` : esAlm ? `${cantAlm}x Discos` : prodElegido?.nombre}
+                      </span>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center h-full my-auto text-muted"><div className="mb-1 opacity-70">{ICONOS[cat.clave]}</div></div>
+                    <div className="flex flex-col items-center justify-center h-full my-auto text-slateink">
+                      <div className="mb-1 opacity-80">{ICONOS[cat.clave]}</div>
+                    </div>
                   )}
-                  <span className="text-[10px] font-mono text-muted/70 uppercase tracking-tight mt-auto">{cat.label}</span>
+                  <span className="text-[10px] font-mono text-slateink uppercase tracking-tight mt-auto">
+                    {cat.label}
+                  </span>
                 </button>
               )
             })}
           </nav>
-          <aside className="w-full lg:w-[300px] bg-[#0c1810] border border-ok/40 rounded-xl p-5 shadow-lg flex flex-col justify-between shrink-0 gap-3">
-            <div><span className="font-mono text-[11px] text-ok uppercase tracking-wider block">Total Estimado</span><div className="font-display font-bold text-3xl text-ok">${formatearPrecio(total)}</div></div>
+
+          <aside className="w-full lg:w-[300px] bg-navy text-white rounded-2xl p-5 shadow-lg flex flex-col justify-between shrink-0 gap-3">
+            <div>
+              <span className="font-mono text-[11px] text-cyanbrand uppercase tracking-wider block">
+                Total Estimado
+              </span>
+              <div className="font-display font-bold text-3xl text-white">
+                ${formatearPrecio(total)}
+              </div>
+            </div>
             <div className="flex flex-col gap-2">
-              <a href={total > 0 ? armarMensajeWhatsApp() : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={total === 0} className={`block text-center font-mono text-xs px-3 py-2 rounded-lg transition-colors font-semibold ${ total > 0 ? 'bg-ok text-black hover:bg-ok/90' : 'bg-ok/10 text-ok/40 pointer-events-none cursor-not-allowed' }`}>Pedir por WhatsApp</a>
-              <button onClick={handleGuardarArmado} disabled={total === 0} className={`block w-full text-center font-mono text-xs px-3 py-2 rounded-lg transition-colors font-semibold border ${ total > 0 ? 'border-ok/40 text-ok hover:bg-ok/10' : 'border-ok/10 text-ok/30 cursor-not-allowed' }`}>{armadoGuardadoFeedback || ' Guardar armado'}</button>
-              <p className="font-mono text-[10px] text-muted/70 text-center leading-snug">️ Se guarda en las cookies del navegador: si las borrás, podrías perder este armado.</p>
-              <a href="/mis-armados" className="block text-center font-mono text-[11px] text-muted hover:text-ink underline underline-offset-2">Ver armados guardados</a>
+              <a
+                href={total > 0 ? armarMensajeWhatsApp() : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={total === 0}
+                className={`block text-center font-mono text-xs px-3 py-2.5 rounded-lg transition-colors font-bold no-underline ${
+                  total > 0
+                    ? 'bg-cyanbrand text-navy hover:bg-cyanglow'
+                    : 'bg-white/10 text-white/40 pointer-events-none cursor-not-allowed'
+                }`}
+              >
+                Pedir por WhatsApp
+              </a>
+              <button
+                onClick={handleGuardarArmado}
+                disabled={total === 0}
+                className={`block w-full text-center font-mono text-xs px-3 py-2 rounded-lg transition-colors font-semibold border ${
+                  total > 0
+                    ? 'border-white/25 text-white hover:bg-white/10'
+                    : 'border-white/10 text-white/30 cursor-not-allowed'
+                }`}
+              >
+                {armadoGuardadoFeedback || 'Guardar armado'}
+              </button>
+              <p className="font-mono text-[10px] text-white/70 text-center leading-snug">
+                Se guarda en las cookies del navegador: si las borrás, podrías perder este armado.
+              </p>
+              <Link
+                to="/mis-armados"
+                className="block text-center font-mono text-[11px] text-cyanbrand hover:text-cyanglow underline underline-offset-2"
+              >
+                Ver armados guardados
+              </Link>
             </div>
           </aside>
         </div>
-        <section className="bg-[#09090b] border border-line rounded-xl p-6 min-h-[500px]">
-          <div className="flex justify-between items-center mb-4 pb-4 border-b border-line">
-            <h2 className="font-display text-xl font-semibold text-ink">Seleccionar {CATEGORIAS.find((c) => c.clave === categoriaActiva)?.label}</h2>
+
+        <section className="bg-white border border-hairline rounded-2xl p-6 min-h-[500px]">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-5 pb-4 border-b border-hairline">
+            <h2 className="font-display text-xl font-bold text-inkdark">
+              Seleccionar {CATEGORIAS.find((c) => c.clave === categoriaActiva)?.label}
+            </h2>
             <div className="flex items-center gap-3">
-              <button onClick={() => setPasoWizard(0)} className="font-mono text-xs text-blue hover:underline bg-blue/10 px-3 py-1.5 rounded-lg border border-blue/30">🪄 Asistente Auto-Armado</button>
-              {cargando && (<span className="font-mono text-xs text-muted animate-pulse">Cargando opciones...</span>)}
+              <button
+                onClick={() => setPasoWizard(0)}
+                className="font-mono text-xs text-navy bg-ice hover:border-cyanbrand px-3.5 py-2 rounded-lg border border-hairline font-semibold transition-colors"
+              >
+                🪄 Asistente Auto-Armado
+              </button>
+              {cargando && (
+                <span className="font-mono text-xs text-slateink animate-pulse">
+                  Cargando opciones...
+                </span>
+              )}
             </div>
           </div>
-          {categoriaActiva === 'ram' && limiteRamAlcanzado && (<div className="mb-6 p-3.5 bg-amber-950/40 border border-amber-600/50 rounded-xl text-amber-300 font-mono text-xs">⚠️ Máximo de RAM alcanzado ({specsMother.ramSlots} de {specsMother.ramSlots} slots ocupados).</div>)}
-          {categoriaActiva === 'almacenamiento' && (m2Usados >= specsMother.m2Slots || sataUsados >= specsMother.sataSlots) && (
-            <div className="mb-6 p-3.5 bg-amber-950/40 border border-amber-600/50 rounded-xl text-amber-300 font-mono text-xs flex flex-col gap-1">
-              {m2Usados >= specsMother.m2Slots && <span>⚠️ Slots M.2 NVMe completos ({m2Usados}/{specsMother.m2Slots}).</span>}
-              {sataUsados >= specsMother.sataSlots && <span>⚠️ Slots SATA 2.5"/3.5" completos ({sataUsados}/{specsMother.sataSlots}).</span>}
+
+          {categoriaActiva === 'ram' && limiteRamAlcanzado && (
+            <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 font-mono text-xs">
+              ⚠️ Máximo de RAM alcanzado ({specsMother.ramSlots} de {specsMother.ramSlots} slots ocupados).
             </div>
           )}
-          {error && <p className="text-red-400 text-sm py-4">{error}</p>}
-          {!cargando && !error && opcionesOrdenadas.length === 0 && (<p className="text-muted text-sm text-center py-12">No se encontraron opciones para esta categoría.</p>)}
+
+          {categoriaActiva === 'almacenamiento' && (m2Usados >= specsMother.m2Slots || sataUsados >= specsMother.sataSlots) && (
+            <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 font-mono text-xs flex flex-col gap-1">
+              {m2Usados >= specsMother.m2Slots && (
+                <span>⚠️ Slots M.2 NVMe completos ({m2Usados}/{specsMother.m2Slots}).</span>
+              )}
+              {sataUsados >= specsMother.sataSlots && (
+                <span>⚠️ Slots SATA 2.5"/3.5" completos ({sataUsados}/{specsMother.sataSlots}).</span>
+              )}
+            </div>
+          )}
+
+          {error && <p className="text-red-600 text-sm py-4">{error}</p>}
+          {!cargando && !error && opcionesOrdenadas.length === 0 && (
+            <p className="text-slateink text-sm text-center py-12">
+              No se encontraron opciones para esta categoría.
+            </p>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {opcionesOrdenadas.map((prod) => {
               const compatibilidad = evaluarCompatibilidad(prod, categoriaActiva, seleccion)
@@ -546,39 +755,113 @@ export default function ArmadoPC() {
               const specsProd = extraerEspecificaciones(prod?.nombre || '')
               const bloqueoStorage = esAlm && ((specsProd.esM2 && m2Usados >= specsMother.m2Slots) || (specsProd.esSata && sataUsados >= specsMother.sataSlots))
               return (
-                <article key={prod.id} className={`relative border rounded-xl p-4 transition-all flex flex-col justify-between ${ estaElegido ? 'bg-[#101a2d] border-blue shadow-md' : esIncompatible ? 'bg-[#0a0a0c] border-line/30 opacity-40' : 'bg-[#0e0e12] border-line hover:border-bluedim' }`}>
+                <article
+                  key={prod.id}
+                  className={`relative border rounded-2xl p-4 transition-all flex flex-col justify-between ${
+                    estaElegido
+                      ? 'bg-ice border-cyanbrand shadow-md'
+                      : esIncompatible
+                      ? 'bg-slate-50 border-hairline/60 opacity-50'
+                      : 'bg-white border-hairline hover:border-cyanbrand'
+                  }`}
+                >
                   <div>
-                    <div className="w-full h-36 bg-white rounded-lg mb-3 overflow-hidden flex items-center justify-center p-2 border border-line/20 relative">
+                    <div className="w-full h-36 bg-ice rounded-xl mb-3 overflow-hidden flex items-center justify-center p-2 border border-hairline/60 relative">
                       {prod.imagen ? (
-                        <img src={prod.imagen} alt={prod.nombre || 'Producto'} className="max-h-full max-w-full object-contain mix-blend-multiply" onError={(e) => { e.target.onerror = null; // Prevenir loop infinito
-    e.target.style.display = 'none'; // Ocultar imagen rota
-    const fallback = e.target.parentElement.querySelector('.fallback-text') || 
-                     e.target.nextSibling;
-    if (fallback) fallback.style.display = 'block';
-  }} />
+                        <img
+                          src={prod.imagen}
+                          alt={prod.nombre || 'Producto'}
+                          className="max-h-full max-w-full object-contain mix-blend-multiply"
+                          onError={(e) => {
+                            e.target.onerror = null
+                            e.target.style.display = 'none'
+                            const fallback =
+                              e.target.parentElement.querySelector('.fallback-text') ||
+                              e.target.nextSibling
+                            if (fallback) fallback.style.display = 'block'
+                          }}
+                        />
                       ) : null}
-                      <span className="fallback-text font-mono text-[10px] text-zinc-400 uppercase" style={{ display: prod.imagen ? 'none' : 'block' }}>Sin imagen</span>
+                      <span
+                        className="fallback-text font-mono text-[10px] text-slateink uppercase"
+                        style={{ display: prod.imagen ? 'none' : 'block' }}
+                      >
+                        Sin imagen
+                      </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-                      <span className="font-mono text-[10px] text-muted uppercase tracking-wide">{prod.tienda || 'Disponible'}</span>
-                      {estaElegido && (<span className="inline-flex items-center gap-1 font-mono text-[10px] text-blue bg-blue/10 px-2 py-0.5 rounded border border-blue/30 font-semibold">✓ Seleccionado</span>)}
-                      {esIncompatible && (<span className="inline-flex items-center gap-1 font-mono text-[10px] text-red-400 bg-red-950/60 px-2 py-0.5 rounded border border-red-800/40 font-semibold"> No compatible</span>)}
+                      <span className="font-mono text-[10px] text-slateink uppercase tracking-wide">
+                        {prod.tienda || 'Disponible'}
+                      </span>
+                      {estaElegido && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-navy bg-cyanbrand/20 px-2 py-0.5 rounded border border-cyanbrand/50 font-semibold">
+                          ✓ Seleccionado
+                        </span>
+                      )}
+                      {esIncompatible && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-red-700 bg-red-50 px-2 py-0.5 rounded border border-red-200 font-semibold">
+                          No compatible
+                        </span>
+                      )}
                     </div>
-                    <h3 className="font-display text-[13px] text-ink leading-snug line-clamp-2 mb-3 font-medium">{prod.nombre}</h3>
+                    <h3 className="font-display text-[13.5px] text-inkdark leading-snug line-clamp-2 mb-3 font-semibold">
+                      {prod.nombre}
+                    </h3>
                     <ul className="my-2 py-1 flex flex-col gap-1.5">
-                      {detalles.map((det, i) => (<li key={i} className="text-[11px] font-mono text-muted flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue/70 shrink-0"></span><span className="truncate">{det}</span></li>))}
+                      {detalles.map((det, i) => (
+                        <li key={i} className="text-[11px] font-mono text-slateink flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyanbrand shrink-0"></span>
+                          <span className="truncate">{det}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
-                  <div className="pt-3 border-t border-line/40 flex items-center justify-between mt-3">
-                    <span className="font-mono text-[16px] text-ink font-semibold">${formatearPrecio(prod.precio)}</span>
+
+                  <div className="pt-3 border-t border-hairline flex items-center justify-between mt-3">
+                    <span className="font-mono text-[16px] text-navy font-semibold">
+                      ${formatearPrecio(prod.precio)}
+                    </span>
                     {esRam || esAlm ? (
                       <div className="flex items-center gap-2">
-                        {(cantRamSeleccionada > 0 || cantAlmSeleccionada > 0) && (<button onClick={() => (esRam ? quitarRam(prod.id) : quitarAlmacenamiento(prod.id))} className="font-mono text-xs px-2.5 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">-</button>)}
-                        {(cantRamSeleccionada > 0 || cantAlmSeleccionada > 0) && (<span className="font-mono text-xs text-ink font-bold">x{esRam ? cantRamSeleccionada : cantAlmSeleccionada}</span>)}
-                        <button disabled={esIncompatible || (esRam && limiteRamAlcanzado) || bloqueoStorage} onClick={() => (esRam ? agregarRam(prod) : agregarAlmacenamiento(prod))} className={`font-mono text-xs px-3 py-1.5 rounded-lg transition-colors ${ esIncompatible || (esRam && limiteRamAlcanzado) || bloqueoStorage ? 'bg-line/10 text-muted cursor-not-allowed' : 'bg-blue/10 text-blue hover:bg-blue hover:text-black font-semibold' }`}>+ Agregar</button>
+                        {(cantRamSeleccionada > 0 || cantAlmSeleccionada > 0) && (
+                          <button
+                            onClick={() => (esRam ? quitarRam(prod.id) : quitarAlmacenamiento(prod.id))}
+                            className="font-mono text-xs px-2.5 py-1 rounded bg-red-50 text-red-700 border border-red-200 hover:bg-red-100"
+                          >
+                            -
+                          </button>
+                        )}
+                        {(cantRamSeleccionada > 0 || cantAlmSeleccionada > 0) && (
+                          <span className="font-mono text-xs text-inkdark font-bold">
+                            x{esRam ? cantRamSeleccionada : cantAlmSeleccionada}
+                          </span>
+                        )}
+                        <button
+                          disabled={esIncompatible || (esRam && limiteRamAlcanzado) || bloqueoStorage}
+                          onClick={() => (esRam ? agregarRam(prod) : agregarAlmacenamiento(prod))}
+                          className={`font-mono text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                            esIncompatible || (esRam && limiteRamAlcanzado) || bloqueoStorage
+                              ? 'bg-ice text-slateink/50 border border-hairline cursor-not-allowed'
+                              : 'bg-navy text-white hover:bg-[#0B172A] font-semibold'
+                          }`}
+                        >
+                          + Agregar
+                        </button>
                       </div>
                     ) : (
-                      <button disabled={esIncompatible} onClick={() => seleccionarProductoUnico(prod)} className={`font-mono text-xs px-3 py-1.5 rounded-lg transition-colors ${ estaElegido ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' : esIncompatible ? 'bg-line/10 text-muted cursor-not-allowed' : 'bg-blue/10 text-blue hover:bg-blue hover:text-black font-semibold' }`}>{estaElegido ? 'Quitar' : 'Seleccionar'}</button>
+                      <button
+                        disabled={esIncompatible}
+                        onClick={() => seleccionarProductoUnico(prod)}
+                        className={`font-mono text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                          estaElegido
+                            ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 font-semibold'
+                            : esIncompatible
+                            ? 'bg-ice text-slateink/50 border border-hairline cursor-not-allowed'
+                            : 'bg-navy text-white hover:bg-[#0B172A] font-semibold'
+                        }`}
+                      >
+                        {estaElegido ? 'Quitar' : 'Seleccionar'}
+                      </button>
                     )}
                   </div>
                 </article>
@@ -587,6 +870,8 @@ export default function ArmadoPC() {
           </div>
         </section>
       </main>
-    </>
+
+      <Footer />
+    </div>
   )
 }

@@ -18,7 +18,8 @@ html.lenis, html.lenis body {
 }
 
 body {
-  background: #08080a;
+  background: #ffffff;
+  color: #050B14;
 }
 
 /* Ocultar la barra de scroll visualmente — el scroll sigue funcionando igual,
@@ -42,19 +43,26 @@ html::-webkit-scrollbar {
 
 @layer components {
   .section-line {
-    @apply border-t border-line;
+    @apply border-t border-hairline;
   }
   .hero-title {
-    @apply font-display font-bold text-[46px] md:text-[84px] leading-[0.98] tracking-tight;
+    @apply font-display font-bold tracking-[-0.03em] leading-[1.02];
   }
   .section-title {
-    @apply font-display font-bold text-[34px] md:text-[52px] tracking-tight;
+    @apply font-display font-bold text-[34px] md:text-[46px] leading-[1.08] tracking-tight;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-copper text-[#231204] font-semibold text-sm px-5 py-3 rounded-lg transition-opacity duration-150 hover:opacity-90;
+    @apply inline-flex items-center gap-2 bg-navy text-white font-semibold text-sm px-5 py-3 rounded-lg transition-all duration-150 hover:bg-[#0B172A] hover:-translate-y-0.5;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 border border-line text-ink font-semibold text-sm px-5 py-3 rounded-lg transition-colors duration-150 hover:border-bluedim;
+    @apply inline-flex items-center gap-2 text-inkdark font-semibold text-sm px-4 py-3 rounded-lg transition-colors duration-150 hover:text-navy hover:bg-ice;
+  }
+  .field-input-light {
+    @apply bg-white border border-hairline rounded-lg px-3.5 py-3 text-inkdark text-[14.5px] outline-none transition-colors duration-200 focus:border-cyanbrand w-full placeholder:text-slateink/60;
+    color-scheme: light;
+  }
+  .field-label-light {
+    @apply font-mono text-[11px] tracking-[0.08em] uppercase text-slateink;
   }
   .field-input {
     @apply bg-bg border border-line rounded-md px-3.5 py-3 text-ink text-[14.5px] outline-none transition-colors duration-200 focus:border-blue w-full;
@@ -76,4 +84,115 @@ html::-webkit-scrollbar {
 }
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+@keyframes buildReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cursorMoveAndClick {
+  0% {
+    opacity: 0;
+    transform: translate(115px, 78px) scale(1);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(105px, 70px) scale(1);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(0.84);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(8px, 6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(115px, 78px) scale(1);
+  }
+}
+
+@keyframes contactButtonPress {
+  0%, 44% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 196, 244, 0);
+  }
+  52% {
+    transform: scale(0.93);
+    box-shadow: 0 0 0 6px rgba(0, 196, 244, 0.35);
+  }
+  64%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 196, 244, 0);
+  }
+}
+
+@keyframes clickRipple {
+  0%, 46% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  52% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+}
+
+@keyframes conversionToastPop {
+  0%, 50% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  60%, 88% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.animate-build-reveal {
+  animation: buildReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cursor-click {
+  animation: cursorMoveAndClick 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-btn-press {
+  animation: contactButtonPress 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-click-ripple {
+  animation: clickRipple 3.4s ease-out infinite;
+}
+
+.animate-conversion-toast {
+  animation: conversionToastPop 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
