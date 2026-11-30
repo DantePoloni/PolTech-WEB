@@ -47,7 +47,7 @@ PolTech-main/
 
 ## Rutas de la aplicación
 
-- `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `Promos`, `RedesSociales`, `ResenasGoogle`)
+- `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `ResenasGoogle`, `RedesSociales`)
 - `/servicios` — Catálogo completo de servicios de PolTech (hardware, limpieza, software y web, sin precios)
 - `/portafolio` y `/desarrollo-web` — Portafolio web, stack tecnológico, muestras reales y visor interactivo `PrioridadesWeb`
 - `/reservar` — Formulario de solicitud de turnos conectado a `POST /api/reservar`
