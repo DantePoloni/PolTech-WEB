@@ -4,10 +4,10 @@ export default function Promos() {
       <div className="max-w-[1140px] mx-auto px-6">
         <div className="max-w-[560px] mb-11">
           <h2 className="section-title text-inkdark">
-            Combos con mejor precio
+            Combos pensados para tu PC
           </h2>
           <p className="text-slateink mt-3 text-[15.5px] leading-relaxed">
-            Pensados para el mantenimiento que la mayoría de los equipos necesita en algún momento.
+            Combinamos los trabajos más pedidos para que tu equipo salga completo, en un solo paso.
           </p>
         </div>
 
@@ -15,30 +15,26 @@ export default function Promos() {
           <div className="bg-ice border border-hairline rounded-2xl p-7 relative overflow-hidden">
             <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-cyanbrand" />
             <span className="font-mono text-[10.5px] tracking-[0.1em] font-semibold text-[#0284C7]">
-              PROMO
+              COMBO INTEGRAL
             </span>
-            <h3 className="font-display text-[19px] font-bold text-inkdark leading-snug mt-2.5 mb-3">
+            <h3 className="font-display text-[19px] font-bold text-inkdark leading-snug mt-2.5 mb-2.5">
               Limpieza + sistema operativo + drivers
             </h3>
-            <div className="font-mono text-[26px] text-navy font-semibold">$30.000</div>
-            <p className="text-slateink text-[14px] leading-relaxed mt-2.5">
-              Tu PC sale de acá limpia por dentro y lista para usar, sin pasos pendientes.
+            <p className="text-slateink text-[14.5px] leading-relaxed">
+              Tu PC sale limpia por dentro, con cambio térmico al día y sistema listo para usar, sin pasos pendientes.
             </p>
           </div>
 
           <div className="bg-ice border border-hairline rounded-2xl p-7 relative overflow-hidden">
             <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-cyanbrand" />
             <span className="font-mono text-[10.5px] tracking-[0.1em] font-semibold text-[#0284C7]">
-              COMPONENTES
+              REFRIGERACIÓN
             </span>
-            <h3 className="font-display text-[19px] font-bold text-inkdark leading-snug mt-2.5 mb-3">
+            <h3 className="font-display text-[19px] font-bold text-inkdark leading-snug mt-2.5 mb-2.5">
               Cooler / disipador líquido
             </h3>
-            <div className="font-mono text-[26px] text-navy font-semibold">
-              $21.000<span className="text-[14px] text-slateink font-body font-normal"> – $23.500</span>
-            </div>
-            <p className="text-slateink text-[14px] leading-relaxed mt-2.5">
-              Refrigeración líquida cotizada según modelo, compatible con tu gabinete.
+            <p className="text-slateink text-[14.5px] leading-relaxed">
+              Instalación y puesta a punto de refrigeración líquida o por aire verificando compatibilidad con tu gabinete.
             </p>
           </div>
         </div>

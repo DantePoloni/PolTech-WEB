@@ -12,6 +12,7 @@ import ComparadorPrecios from './pages/Comparadorprecios.jsx'
 import ArmadoPC from './pages/ArmadoPC.jsx'
 import MisArmados from './pages/MisArmados.jsx'
 import Portafolio from './pages/Portafolio.jsx'
+import NotFound from './pages/NotFound.jsx'
 import { trackPageview } from '../lib/analytics.js'
 
 const showComparador = import.meta.env.VITE_ENABLE_COMPARADOR === 'true'
@@ -42,6 +43,7 @@ function AnimatedRoutes() {
           <Route path="/desarrollo-web" element={<Portafolio />} />
           {showComparador && <Route path="/comparador-precios" element={<ComparadorPrecios />} />}
           {showArmado && <Route path="/armado-pc" element={<ArmadoPC />} />}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </>

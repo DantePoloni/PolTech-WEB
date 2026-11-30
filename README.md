@@ -20,6 +20,7 @@ Sitio web oficial de **PolTech** (reparación, mantenimiento y armado de PCs en 
 PolTech-main/
 ├── api/                         # Funciones serverless de Vercel
 │   ├── reservar.js              # Envío de turnos por email via Resend
+│   ├── resenas.js               # Reseñas de Google Maps vía Places API + caché KV
 │   ├── armado/
 │   │   └── opciones.js          # Scraping + caché KV por categoría para Armado de PC
 │   └── comparador/
@@ -46,7 +47,7 @@ PolTech-main/
 
 ## Rutas de la aplicación
 
-- `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `Promos`, `RedesSociales`)
+- `/` — Landing principal (`Hero`, `Services`, `CuidadoPC`, `Promos`, `RedesSociales`, `ResenasGoogle`)
 - `/servicios` — Catálogo completo de servicios de PolTech (hardware, limpieza, software y web, sin precios)
 - `/portafolio` y `/desarrollo-web` — Portafolio web, stack tecnológico, muestras reales y visor interactivo `PrioridadesWeb`
 - `/reservar` — Formulario de solicitud de turnos conectado a `POST /api/reservar`

@@ -56,6 +56,7 @@ export default function VideoInstagram() {
         muted
         loop
         playsInline
+        preload="metadata"
         onTimeUpdate={handleTimeUpdate}
         onClick={togglePlay}
         className="w-full h-full object-cover cursor-pointer"
