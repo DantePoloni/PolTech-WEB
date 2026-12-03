@@ -1,24 +1,7 @@
 import { useEffect, useState } from 'react'
+import Stars from './Stars.jsx'
 
 const GOOGLE_MAPS_URL = 'https://www.google.com/maps?cid=13551315628332628098'
-
-function Stars({ count = 5 }) {
-  const filled = Math.round(Number(count) || 5)
-  return (
-    <div className="flex items-center gap-0.5 text-amber-400" aria-label={`${filled} de 5 estrellas`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg
-          key={i}
-          viewBox="0 0 24 24"
-          className={`w-4 h-4 ${i < filled ? 'fill-current' : 'fill-slateink/20'}`}
-          aria-hidden="true"
-        >
-          <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
-        </svg>
-      ))}
-    </div>
-  )
-}
 
 export default function ResenasGoogle() {
   const [data, setData] = useState({

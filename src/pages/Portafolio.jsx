@@ -4,6 +4,7 @@ import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Seo from '../components/Seo.jsx'
 import PrioridadesWeb from '../components/PrioridadesWeb.jsx'
+import Stars from '../components/Stars.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const WHATSAPP_WEB_URL =
@@ -208,6 +209,12 @@ const PROYECTOS = [
     link: 'https://www.sanctuarybodyart.com.ar/',
     external: true,
     linkLabel: 'Visitar sanctuarybodyart.com.ar ↗',
+    resena: {
+      autor: 'Sanctuary Body Art',
+      rating: 5,
+      texto:
+        'Fue rápido y buena fluidez para entender cómo se quería la página web. Conformes de parte del equipo de Sanctuary.',
+    },
   },
   {
     id: 'tarea-fina-destapaciones',
@@ -351,6 +358,23 @@ export default function Portafolio() {
                     <p className="text-slateink text-[14.5px] leading-relaxed mb-4">
                       {proy.resumen}
                     </p>
+
+                    {proy.resena && (
+                      <blockquote className="mb-4 rounded-xl bg-ice border border-hairline p-4">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <Stars count={proy.resena.rating} sizeClass="w-3.5 h-3.5" />
+                          <span className="font-mono text-[10.5px] text-slateink">
+                            Reseña del cliente
+                          </span>
+                        </div>
+                        <p className="text-inkdark text-[13.5px] leading-relaxed">
+                          “{proy.resena.texto}”
+                        </p>
+                        <footer className="mt-2 font-mono text-[11px] font-semibold text-navy">
+                          — {proy.resena.autor}
+                        </footer>
+                      </blockquote>
+                    )}
                   </div>
 
                   <div>
