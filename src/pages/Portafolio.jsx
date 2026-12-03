@@ -7,12 +7,19 @@ import PrioridadesWeb from '../components/PrioridadesWeb.jsx'
 import Stars from '../components/Stars.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
-const WHATSAPP_WEB_URL =
-  'https://wa.me/5491139580738?text=Hola!%20Quiero%20consultar%20por%20el%20desarrollo%20de%20una%20p%C3%A1gina%20web'
+const WHATSAPP_BASE = 'https://wa.me/5491139580738'
+
+function buildWhatsappUrl(message) {
+  return `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`
+}
+
+const WHATSAPP_WEB_URL = buildWhatsappUrl(
+  'Hola! Quiero consultar por el desarrollo de una página web'
+)
 
 const STACK_ICONS = {
   React: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <circle cx="12" cy="12" r="2.1" fill="#00B8E6" />
       <ellipse cx="12" cy="12" rx="10" ry="3.9" stroke="#00B8E6" strokeWidth="1.4" />
       <ellipse
@@ -36,7 +43,7 @@ const STACK_ICONS = {
     </svg>
   ),
   'Next.js': (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <defs>
         <clipPath id="nextjs-circle-clip">
           <circle cx="12" cy="12" r="10" />
@@ -59,7 +66,7 @@ const STACK_ICONS = {
     </svg>
   ),
   TypeScript: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7">
+    <svg viewBox="0 0 24 24" className="w-5 h-5">
       <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#3178C6" />
       <path
         d="M13.2 12.6H11V18H9.2v-5.4H7V11h6.2v1.6zm6.1 3.5c0 1.3-1 2.1-2.7 2.1-1.1 0-2-.3-2.7-.9l.8-1.4c.5.4 1.2.7 1.8.7.6 0 1-.2 1-.6 0-.4-.3-.6-1.2-.9-1.4-.4-2.3-1-2.3-2.2 0-1.3 1-2.1 2.6-2.1.9 0 1.8.2 2.4.7l-.7 1.4c-.5-.3-1.1-.5-1.6-.5-.6 0-.9.2-.9.5 0 .4.4.6 1.3.9 1.4.4 2.2 1 2.2 2.3z"
@@ -68,7 +75,7 @@ const STACK_ICONS = {
     </svg>
   ),
   JavaScript: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7">
+    <svg viewBox="0 0 24 24" className="w-5 h-5">
       <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#F7DF1E" />
       <path
         d="M12.2 16.5c0 1.4-.8 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.3-.8c.2.4.5.6.8.6.4 0 .6-.2.6-.9V11h1.5v5.5zm7-.1c0 1.3-1 2.3-2.8 2.3-1.2 0-2.2-.5-2.8-1.3l1.2-.9c.4.5.9.8 1.5.8.6 0 1-.2 1-.6 0-.4-.4-.6-1.2-.9-1.4-.5-2.2-1-2.2-2.2 0-1.2 1-2.1 2.5-2.1 1 0 1.9.4 2.4 1.1l-1.1.9c-.4-.4-.8-.6-1.3-.6-.5 0-.8.2-.8.5 0 .4.4.6 1.3.9 1.4.5 2.3 1 2.3 2.3z"
@@ -77,7 +84,7 @@ const STACK_ICONS = {
     </svg>
   ),
   TailwindCSS: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <path
         d="M12 5.5c-2.67 0-4.33 1.33-5 4 1-.67 2.17-1 3.5-1 .76 0 1.31.34 1.91.95C13.4 10.45 14.54 11.5 17 11.5c2.67 0 4.33-1.33 5-4-1 .67-2.17 1-3.5 1-.76 0-1.31-.34-1.91-.95C15.6 6.55 14.46 5.5 12 5.5zm-5 6c-2.67 0-4.33 1.33-5 4 1-.67 2.17-1 3.5-1 .76 0 1.31.34 1.91.95C8.4 16.45 9.54 17.5 12 17.5c2.67 0 4.33-1.33 5-4-1 .67-2.17 1-3.5 1-.76 0-1.31-.34-1.91-.95C10.6 12.55 9.46 11.5 7 11.5z"
         fill="#06B6D4"
@@ -85,7 +92,7 @@ const STACK_ICONS = {
     </svg>
   ),
   HTML: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7">
+    <svg viewBox="0 0 24 24" className="w-5 h-5">
       <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#E34F26" />
       <path d="M12 4.3v15.3l5.3-1.45L18.5 4.3H12z" fill="#EF652A" />
       <path
@@ -95,7 +102,7 @@ const STACK_ICONS = {
     </svg>
   ),
   CSS: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7">
+    <svg viewBox="0 0 24 24" className="w-5 h-5">
       <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#1572B6" />
       <path d="M12 4.3v15.3l5.3-1.45L18.5 4.3H12z" fill="#33A9DC" />
       <path
@@ -105,13 +112,13 @@ const STACK_ICONS = {
     </svg>
   ),
   Vercel: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7">
+    <svg viewBox="0 0 24 24" className="w-5 h-5">
       <rect x="2" y="2" width="20" height="20" rx="5" fill="#030914" />
       <path d="M12 6.8L17.8 16.8H6.2L12 6.8z" fill="#FFFFFF" />
     </svg>
   ),
   Cloudflare: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <path
         d="M17.5 16.8H6.2a2.95 2.95 0 0 1-.4-5.87A4.6 4.6 0 0 1 10.3 7.5a4.6 4.6 0 0 1 4.4 3.23 2.7 2.7 0 0 1 3.7 2.48 2.15 2.15 0 0 1-.9 3.59Z"
         fill="#F38020"
@@ -123,7 +130,7 @@ const STACK_ICONS = {
     </svg>
   ),
   Git: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <defs>
         <clipPath id="git-diamond-clip">
           <rect x="4.9" y="4.9" width="14.2" height="14.2" rx="2.1" transform="rotate(45 12 12)" />
@@ -139,7 +146,7 @@ const STACK_ICONS = {
     </svg>
   ),
   GitHub: (
-    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="#050B14">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="#050B14">
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -150,56 +157,23 @@ const STACK_ICONS = {
 }
 
 const STACK = [
-  {
-    nombre: 'React',
-    detalle: 'Interfaces interactivas rápidas y modulares con componentes reutilizables.',
-  },
-  {
-    nombre: 'Next.js',
-    detalle: 'Renderizado rápido, rutas optimizadas y SEO técnico avanzado sobre React.',
-  },
-  {
-    nombre: 'TypeScript',
-    detalle: 'Código tipado, seguro y fácil de escalar en proyectos medianos y grandes.',
-  },
-  {
-    nombre: 'JavaScript',
-    detalle: 'Validaciones, motores de cálculo, consumo de APIs y lógica en el navegador.',
-  },
-  {
-    nombre: 'TailwindCSS',
-    detalle: 'Sistemas visuales consistentes, prolijos y adaptados a cualquier pantalla.',
-  },
-  {
-    nombre: 'HTML',
-    detalle: 'Maquetado semántico, accesible y optimizado para buscadores como Google.',
-  },
-  {
-    nombre: 'CSS',
-    detalle: 'Tipografías, transiciones suaves, grillas precisas y acabados a medida.',
-  },
-  {
-    nombre: 'Vercel',
-    detalle: 'Publicación global ultrarrápida con HTTPS y funciones serverless.',
-  },
-  {
-    nombre: 'Cloudflare',
-    detalle: 'DNS, CDN global, certificados SSL, caché y protección frente a ataques.',
-  },
-  {
-    nombre: 'Git',
-    detalle: 'Control de versiones ordenado, historial de cambios seguro y trabajo limpio.',
-  },
-  {
-    nombre: 'GitHub',
-    detalle: 'Repositorios en la nube y despliegue automático conectado a producción.',
-  },
+  'React',
+  'Next.js',
+  'TypeScript',
+  'JavaScript',
+  'TailwindCSS',
+  'HTML',
+  'CSS',
+  'Vercel',
+  'Cloudflare',
+  'Git',
+  'GitHub',
 ]
 
 const PROYECTOS = [
   {
     id: 'sanctuary-body-art',
-    categorias: ['web'],
+    destacado: true,
     estado: 'Cliente real',
     titulo: 'Sanctuary Body Art — Estudio de Tatuajes',
     resumen:
@@ -209,6 +183,7 @@ const PROYECTOS = [
     link: 'https://www.sanctuarybodyart.com.ar/',
     external: true,
     linkLabel: 'Visitar sanctuarybodyart.com.ar ↗',
+    similarMessage: 'Hola! Vi el caso de Sanctuary Body Art y quiero consultar por una página web similar',
     resena: {
       autor: 'Sanctuary Body Art',
       rating: 5,
@@ -218,7 +193,7 @@ const PROYECTOS = [
   },
   {
     id: 'tarea-fina-destapaciones',
-    categorias: ['web'],
+    destacado: false,
     estado: 'Cliente real',
     titulo: 'Tarea Fina — Servicio de Destapaciones 24hs',
     resumen:
@@ -240,6 +215,7 @@ const FORMATOS = [
       'Botón directo a WhatsApp y formulario de contacto',
       'SEO básico, favicon y vista previa para redes',
     ],
+    whatsappMsg: 'Hola! Quiero consultar por una Landing Page de Presentación',
   },
   {
     titulo: 'Web Multipágina o Catálogo',
@@ -249,6 +225,7 @@ const FORMATOS = [
       'Galerías optimizadas y carga rápida en Vercel + Cloudflare',
       'SEO local, Schema.org y analítica de visitas',
     ],
+    whatsappMsg: 'Hola! Quiero consultar por una Web Multipágina o Catálogo',
   },
   {
     titulo: 'Sistema o Herramienta a Medida',
@@ -258,8 +235,123 @@ const FORMATOS = [
       'Backend serverless en Vercel e integraciones API',
       'Panel privado o almacenamiento en base de datos',
     ],
+    whatsappMsg: 'Hola! Quiero consultar por un Sistema o Herramienta a Medida',
   },
 ]
+
+function ProyectoCard({ proy }) {
+  const isFeatured = Boolean(proy.destacado)
+
+  return (
+    <article
+      className={`bg-white rounded-2xl transition-colors group grid grid-cols-1 items-center ${
+        isFeatured
+          ? 'border-2 border-cyanbrand/60 shadow-md p-6 lg:p-8 lg:grid-cols-12 gap-6 lg:gap-8'
+          : 'border border-hairline hover:border-cyanbrand shadow-sm p-5 sm:p-6 md:grid-cols-12 gap-6'
+      }`}
+    >
+      <div
+        className={`aspect-[16/10] rounded-xl border border-hairline bg-ice overflow-hidden ${
+          isFeatured ? 'lg:col-span-7' : 'md:col-span-5'
+        }`}
+      >
+        <img
+          src={proy.imagen}
+          alt={`Captura de ${proy.titulo}`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+
+      <div className={`flex flex-col justify-between ${isFeatured ? 'lg:col-span-5' : 'md:col-span-7'}`}>
+        <div>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {isFeatured && (
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-cyanbrand/15 text-navy border border-cyanbrand/40">
+                Caso destacado
+              </span>
+            )}
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-navy text-white">
+              {proy.estado}
+            </span>
+          </div>
+
+          <h3
+            className={`font-display font-bold text-inkdark leading-snug mb-2 ${
+              isFeatured ? 'text-[22px] sm:text-[24px]' : 'text-[19px]'
+            }`}
+          >
+            {proy.titulo}
+          </h3>
+          <p className="text-slateink text-[14.5px] leading-relaxed mb-4">
+            {proy.resumen}
+          </p>
+
+          {proy.resena && (
+            <blockquote className="mb-4 rounded-xl bg-ice border border-hairline p-4">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <Stars count={proy.resena.rating} sizeClass="w-3.5 h-3.5" />
+                <span className="font-mono text-[10.5px] text-slateink">
+                  Reseña del cliente
+                </span>
+              </div>
+              <p className="text-inkdark text-[13.5px] leading-relaxed">
+                “{proy.resena.texto}”
+              </p>
+              <footer className="mt-2 font-mono text-[11px] font-semibold text-navy">
+                — {proy.resena.autor}
+              </footer>
+            </blockquote>
+          )}
+        </div>
+
+        <div>
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {proy.stack.map((tech) => (
+              <span
+                key={tech}
+                className="font-mono text-[10.5px] bg-ice border border-hairline text-slateink px-2.5 py-1 rounded-md"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+            {proy.external ? (
+              <a
+                href={proy.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
+              >
+                {proy.linkLabel}
+              </a>
+            ) : (
+              <Link
+                to={proy.link}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
+              >
+                {proy.linkLabel}
+              </Link>
+            )}
+
+            {proy.similarMessage && (
+              <a
+                href={buildWhatsappUrl(proy.similarMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] hover:text-navy transition-colors no-underline"
+              >
+                Quiero algo similar ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export default function Portafolio() {
   useEffect(() => {
@@ -270,7 +362,7 @@ export default function Portafolio() {
     <div className="min-h-screen bg-white text-inkdark flex flex-col">
       <Seo
         title="Desarrollo Web y Portafolio | PolTech"
-        description="Creación de páginas web con React, Next.js, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel, Cloudflare, Git y GitHub. Mirá muestras reales en producción y pedí presupuesto."
+        description="Diseño y desarrollo de páginas web rápidas, claras y pensadas para generar consultas reales. Mirá casos en producción y pedí presupuesto a medida."
         path="/portafolio"
       />
       <Header />
@@ -294,10 +386,10 @@ export default function Portafolio() {
                 Páginas web rápidas, claras y listas para vender.
               </h1>
               <p className="text-slateink text-[17px] leading-relaxed max-w-[600px] mt-5">
-                Diseñamos y desarrollamos sitios web a medida con React, Next.js, TypeScript, JavaScript, TailwindCSS, HTML, CSS, Vercel, Cloudflare, Git y GitHub. Sin plantillas lentas, con foco en diseño limpio y consultas directas.
+                Diseñamos y desarrollamos sitios web a medida, sin plantillas pesadas. Pensados para cargar rápido en el celular, explicar lo que hacés en segundos y convertir visitas en consultas directas.
               </p>
 
-              <div className="mt-8 flex items-center gap-5 flex-wrap">
+              <div className="mt-8 flex items-center gap-3.5 flex-wrap">
                 <a
                   href={WHATSAPP_WEB_URL}
                   target="_blank"
@@ -307,7 +399,18 @@ export default function Portafolio() {
                   <WhatsAppIcon />
                   <span>Consultar por WhatsApp</span>
                 </a>
+                <a
+                  href="#proyectos"
+                  className="inline-flex items-center gap-2 border border-hairline bg-white hover:bg-ice text-inkdark font-semibold text-sm px-5 py-3 rounded-lg transition-colors no-underline"
+                >
+                  <span>Ver proyectos reales</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
+
+              <p className="mt-4 font-mono text-[12px] text-slateink">
+                Respuesta directa por WhatsApp · Presupuesto sin cargo
+              </p>
             </div>
           </div>
         </section>
@@ -324,129 +427,9 @@ export default function Portafolio() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-6">
               {PROYECTOS.map((proy) => (
-                <article
-                  key={proy.id}
-                  className="bg-white border border-hairline rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-cyanbrand transition-colors group"
-                >
-                  <div>
-                    <div className="aspect-[16/10] rounded-xl border border-hairline bg-ice overflow-hidden">
-                      <img
-                        src={proy.imagen}
-                        alt={`Captura de ${proy.titulo}`}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
-
-                    <div className="mt-4 mb-2 flex items-center justify-between gap-2">
-                      <span
-                        className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
-                          proy.estado === 'Cliente real'
-                            ? 'bg-navy text-white'
-                            : 'bg-cyanbrand/15 text-navy border border-cyanbrand/40'
-                        }`}
-                      >
-                        {proy.estado}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-[19px] text-inkdark leading-snug mb-2">
-                      {proy.titulo}
-                    </h3>
-                    <p className="text-slateink text-[14.5px] leading-relaxed mb-4">
-                      {proy.resumen}
-                    </p>
-
-                    {proy.resena && (
-                      <blockquote className="mb-4 rounded-xl bg-ice border border-hairline p-4">
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                          <Stars count={proy.resena.rating} sizeClass="w-3.5 h-3.5" />
-                          <span className="font-mono text-[10.5px] text-slateink">
-                            Reseña del cliente
-                          </span>
-                        </div>
-                        <p className="text-inkdark text-[13.5px] leading-relaxed">
-                          “{proy.resena.texto}”
-                        </p>
-                        <footer className="mt-2 font-mono text-[11px] font-semibold text-navy">
-                          — {proy.resena.autor}
-                        </footer>
-                      </blockquote>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {proy.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono text-[10.5px] bg-ice border border-hairline text-slateink px-2.5 py-1 rounded-md"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-3.5 border-t border-hairline">
-                      {proy.external ? (
-                        <a
-                          href={proy.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
-                        >
-                          {proy.linkLabel}
-                        </a>
-                      ) : (
-                        <Link
-                          to={proy.link}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
-                        >
-                          {proy.linkLabel}
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Stack */}
-        <section className="bg-white py-20 md:py-24">
-          <div className="max-w-[1140px] mx-auto px-6">
-            <div className="max-w-[580px] mb-12">
-              <h2 className="section-title text-inkdark">
-                Tecnologías con las que trabajamos
-              </h2>
-              <p className="text-slateink mt-3 text-[15.5px] leading-relaxed">
-                Herramientas modernas, estándar en la industria y orientadas a velocidad, estabilidad y buen posicionamiento.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {STACK.map((item) => (
-                <div
-                  key={item.nombre}
-                  className="bg-ice border border-hairline rounded-2xl p-5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-11 h-11 rounded-xl bg-white border border-hairline flex items-center justify-center shrink-0 shadow-sm">
-                        {STACK_ICONS[item.nombre]}
-                      </div>
-                      <h3 className="font-display font-bold text-[18px] text-inkdark">
-                        {item.nombre}
-                      </h3>
-                    </div>
-                    <p className="text-slateink text-[13.5px] leading-relaxed">
-                      {item.detalle}
-                    </p>
-                  </div>
-                </div>
+                <ProyectoCard key={proy.id} proy={proy} />
               ))}
             </div>
           </div>
@@ -456,7 +439,7 @@ export default function Portafolio() {
         <PrioridadesWeb />
 
         {/* Formatos */}
-        <section className="bg-ice py-20 md:py-24">
+        <section id="formatos" className="bg-white py-20 md:py-24">
           <div className="max-w-[1140px] mx-auto px-6">
             <div className="max-w-[560px] mb-12">
               <h2 className="section-title text-inkdark">
@@ -471,7 +454,7 @@ export default function Portafolio() {
               {FORMATOS.map((item) => (
                 <div
                   key={item.titulo}
-                  className="bg-white border border-hairline rounded-2xl p-7 relative overflow-hidden flex flex-col justify-between"
+                  className="bg-ice border border-hairline rounded-2xl p-7 relative overflow-hidden flex flex-col justify-between"
                 >
                   <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-cyanbrand" />
                   <div>
@@ -493,9 +476,93 @@ export default function Portafolio() {
 
                   <div className="pt-4 border-t border-hairline flex items-center justify-between gap-2">
                     <span className="font-mono text-xs text-slateink">Cotización a medida</span>
+                    <a
+                      href={buildWhatsappUrl(item.whatsappMsg)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[13px] font-semibold text-navy hover:text-[#0284C7] transition-colors no-underline"
+                    >
+                      Consultar ↗
+                    </a>
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Stack técnico (rol secundario) */}
+        <section className="bg-ice py-14 md:py-16">
+          <div className="max-w-[1140px] mx-auto px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 className="font-display font-bold text-[24px] md:text-[28px] tracking-tight text-inkdark">
+                  Stack técnico habitual
+                </h2>
+                <p className="text-slateink mt-1.5 text-[14.5px] leading-relaxed max-w-[540px]">
+                  Herramientas estándar que usamos por detrás para lograr velocidad, estabilidad y buen posicionamiento.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              {STACK.map((nombre) => (
+                <div
+                  key={nombre}
+                  className="inline-flex items-center gap-2.5 bg-white border border-hairline rounded-xl px-3.5 py-2 shadow-sm"
+                >
+                  <span className="shrink-0 flex items-center justify-center">
+                    {STACK_ICONS[nombre]}
+                  </span>
+                  <span className="font-display font-semibold text-[13.5px] text-inkdark">
+                    {nombre}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA de cierre */}
+        <section className="bg-white py-16 md:py-20">
+          <div className="max-w-[1140px] mx-auto px-6">
+            <div className="relative overflow-hidden rounded-2xl bg-navy text-white p-8 md:p-12 shadow-xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl bg-cyanbrand/20"
+              />
+              <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="max-w-[600px]">
+                  <span className="font-mono text-xs uppercase tracking-wider text-cyanbrand font-semibold">
+                    Presupuesto sin cargo
+                  </span>
+                  <h2 className="font-display font-bold text-[28px] sm:text-[36px] leading-[1.1] tracking-tight text-white mt-2">
+                    ¿Querés una web clara y rápida para tu negocio?
+                  </h2>
+                  <p className="text-white/75 text-[15.5px] leading-relaxed mt-3">
+                    Contanos qué ofrecés y qué objetivo buscás. Te respondemos por WhatsApp con una propuesta directa, alcance definido y presupuesto a medida.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                  <a
+                    href={WHATSAPP_WEB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-cyanbrand hover:bg-cyanglow text-navy font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors no-underline"
+                  >
+                    <WhatsAppIcon />
+                    <span>Consultar por WhatsApp</span>
+                  </a>
+                  <Link
+                    to="/servicios"
+                    className="inline-flex items-center gap-2 border border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm px-5 py-3.5 rounded-lg transition-colors no-underline"
+                  >
+                    <span>Ver servicios</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
